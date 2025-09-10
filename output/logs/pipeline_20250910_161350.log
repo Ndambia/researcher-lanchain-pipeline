@@ -1,0 +1,12 @@
+2025-09-10 16:13:53,899 - content_pipeline - INFO - Starting pipeline with original query: 'test topic'
+2025-09-10 16:13:53,900 - research - INFO - Processing query topic: 'test topic'
+2025-09-10 16:13:53,962 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=test%20topic): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 16:13:54,604 - primp - INFO - response: https://search.brave.com/search?q=test+topic&source=web&tf=py 429
+2025-09-10 16:13:55,205 - primp - INFO - response: https://yandex.com/search/site/?text=test+topic&web=1&searchid=6282303 200
+2025-09-10 16:13:58,235 - research - INFO - Generating summary for topic: 'test topic'
+2025-09-10 16:14:04,766 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:15:03,671 - content_pipeline - INFO - Research phase completed, maintaining topic: 'test topic'
+2025-09-10 16:15:03,672 - content_pipeline - INFO - Saving research output to: output\researches\test_topic.txt
+2025-09-10 16:15:03,674 - content_pipeline - INFO - Starting planning phase for topic: 'test topic'
+2025-09-10 16:15:19,581 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:17:05,777 - content_pipeline - INFO - Starting writing phase for topic: 'test topic'

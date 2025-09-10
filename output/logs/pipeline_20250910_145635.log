@@ -1,0 +1,8 @@
+2025-09-10 14:56:35,959 - content_pipeline - INFO - Starting pipeline with original query: 'Black hole horizon formation'
+2025-09-10 14:56:35,959 - research - INFO - Processing query topic: 'Black hole horizon formation'
+2025-09-10 14:56:35,990 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Black%20hole%20horizon%20formation): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 14:56:36,927 - primp - INFO - response: https://search.yahoo.com/search;_ylt=GGlQNUg1veJ51gJwJKrkcbzA;_ylu=IK-Gdlyo9-2gS8h1Y8KYQlS3zUry99w3rMxtF5fj3LJrktk?p=Black+hole+horizon+formation&btf=y 200
+2025-09-10 14:56:37,059 - primp - INFO - response: https://yandex.com/search/site/?text=Black+hole+horizon+formation&web=1&searchid=7428052 200
+2025-09-10 14:56:37,142 - primp - INFO - response: https://search.brave.com/search?q=Black+hole+horizon+formation&source=web&tf=py 200
+2025-09-10 14:56:39,643 - research - INFO - Generating summary for topic: 'Black hole horizon formation'
+2025-09-10 14:56:40,860 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,44 @@
+2025-09-10 14:57:55,900 - content_pipeline - INFO - Starting pipeline with original query: 'Black hole horizon formation'
+2025-09-10 14:57:55,901 - research - INFO - Processing query topic: 'Black hole horizon formation'
+2025-09-10 14:57:55,939 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Black%20hole%20horizon%20formation): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 14:57:57,094 - primp - INFO - response: https://yandex.com/search/site/?text=Black+hole+horizon+formation&web=1&searchid=1628282 200
+2025-09-10 14:57:57,301 - primp - INFO - response: https://www.mojeek.com/search?q=Black+hole+horizon+formation 200
+2025-09-10 14:57:59,274 - research - INFO - Generating summary for topic: 'Black hole horizon formation'
+2025-09-10 14:58:04,488 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:04,507 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Black hole horizon formation'
+2025-09-10 14:58:04,508 - content_pipeline - INFO - Saving research output to: output\researches\black_hole_horizon_formation.txt
+2025-09-10 14:58:04,511 - content_pipeline - INFO - Starting planning phase for topic: 'Black hole horizon formation'
+2025-09-10 14:58:09,945 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:09,954 - content_pipeline - INFO - Starting writing phase for topic: 'Black hole horizon formation'
+2025-09-10 14:58:18,324 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:18,330 - content_pipeline - INFO - Starting enhancement phase for topic: 'Black hole horizon formation'
+2025-09-10 14:58:21,003 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:23,352 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:26,735 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:28,808 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:32,423 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:34,286 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:38,732 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:42,414 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:46,171 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:47,651 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:51,690 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:53,589 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:56,526 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:58:57,729 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:01,506 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:02,915 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:05,584 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:07,608 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:10,196 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:11,645 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:13,545 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:16,215 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:20,269 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:21,780 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:21,802 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Black hole horizon formation'
+2025-09-10 14:59:55,997 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:59:56,256 - content_pipeline - INFO - Starting final reflection for topic: 'Black hole horizon formation'
+2025-09-10 15:00:09,356 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:00:09,359 - content_pipeline - INFO - Validating final topic continuity for: 'Black hole horizon formation'
+2025-09-10 15:00:09,360 - content_pipeline - INFO - Topic continuity maintained. Alignment score: 1.00

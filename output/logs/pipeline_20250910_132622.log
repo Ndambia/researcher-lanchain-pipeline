@@ -1,0 +1,11 @@
+2025-09-10 13:26:22,444 - content_pipeline - INFO - Starting pipeline with original query: 'Impact of AI on healthcare'
+2025-09-10 13:26:22,445 - research - INFO - Processing query topic: 'Impact of AI on healthcare'
+2025-09-10 13:26:22,481 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Impact%20of%20AI%20on%20healthcare): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 13:26:23,213 - primp - INFO - response: https://www.google.com/search?q=Impact+of+AI+on+healthcare&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_AqgET-0I1FqFv19Lhkoc4Xs_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-10 13:26:23,711 - primp - INFO - response: https://yandex.com/search/site/?text=Impact+of+AI+on+healthcare&web=1&searchid=6759090 200
+2025-09-10 13:26:27,216 - research - INFO - Generating summary for topic: 'Impact of AI on healthcare'
+2025-09-10 13:26:31,914 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 13:26:31,935 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Impact of AI on healthcare'
+2025-09-10 13:26:31,937 - content_pipeline - INFO - Starting planning phase for topic: 'Impact of AI on healthcare'
+2025-09-10 13:26:34,941 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 13:26:34,950 - content_pipeline - INFO - Starting writing phase for topic: 'Impact of AI on healthcare'

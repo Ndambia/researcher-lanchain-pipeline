@@ -1,0 +1,13 @@
+2025-09-10 16:03:51,399 - content_pipeline - INFO - Starting pipeline with original query: 'electic car Efficiency study'
+2025-09-10 16:03:51,400 - research - INFO - Processing query topic: 'electic car Efficiency study'
+2025-09-10 16:03:51,443 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=electic%20car%20Efficiency%20study): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 16:03:51,685 - primp - INFO - response: https://www.bing.com/search?q=electic+car+Efficiency+study&pq=electic+car+Efficiency+study&cc=wt&filters=ex1%3A%22ez5_19976_20341%22 200
+2025-09-10 16:03:52,752 - primp - INFO - response: https://search.yahoo.com/search;_ylt=ZmYQBgTWr0YHkIXZKbFAAS2V;_ylu=31sHOaCunk89dr3-jxM49FFHwtb1hc8LMxR91dUDsw4zI1U?p=electic+car+Efficiency+study&btf=y 200
+2025-09-10 16:03:55,009 - research - INFO - Generating summary for topic: 'electic car Efficiency study'
+2025-09-10 16:04:09,438 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:05:16,139 - content_pipeline - INFO - Research phase completed, maintaining topic: 'electic car Efficiency study'
+2025-09-10 16:05:16,139 - content_pipeline - INFO - Saving research output to: output\researches\electic_car_efficiency_study.txt
+2025-09-10 16:05:16,141 - research - CRITICAL - Topic drift detected! Match ratio: 0.67
+2025-09-10 16:05:16,141 - research - CRITICAL - Query terms: {'electic', 'efficiency', 'study'}
+2025-09-10 16:05:16,141 - research - CRITICAL - Matching terms: ['efficiency', 'study']
+2025-09-10 16:05:16,142 - content_pipeline - INFO - Starting planning phase for topic: 'electic car Efficiency study'

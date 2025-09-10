@@ -1,0 +1,8 @@
+2025-09-10 14:57:09,379 - content_pipeline - INFO - Starting pipeline with original query: 'Black hole horizon formation'
+2025-09-10 14:57:09,380 - research - INFO - Processing query topic: 'Black hole horizon formation'
+2025-09-10 14:57:09,411 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Black%20hole%20horizon%20formation): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 14:57:09,632 - primp - INFO - response: https://www.bing.com/search?q=Black+hole+horizon+formation&pq=Black+hole+horizon+formation&cc=wt&filters=ex1%3A%22ez5_19976_20341%22 200
+2025-09-10 14:57:10,242 - primp - INFO - response: https://search.brave.com/search?q=Black+hole+horizon+formation&source=web&tf=py 200
+2025-09-10 14:57:14,402 - ddgs.ddgs - INFO - Error in engine mojeek: TimeoutException("Request timed out: RuntimeError('error sending request for url (https://www.mojeek.com/search?q=Black+hole+horizon+formation): operation timed out\\n\\nCaused by:\\n    operation timed out')")
+2025-09-10 14:57:16,151 - research - INFO - Generating summary for topic: 'Black hole horizon formation'
+2025-09-10 14:57:17,312 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"

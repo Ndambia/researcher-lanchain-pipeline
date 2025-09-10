@@ -1,0 +1,73 @@
+Research Query: ROBOTIC HAND CONTRO USING EMG
+
+Research Summary:
+- ### Key Facts on Robotic Hand Control Using EMG:
+- #### General Overview:
+- **Electromyography (EMG)**: EMG is employed to record electrical activity produced by skeletal muscles to control robotic hands or prosthetic devices.
+- **Application**: EMG signals are used to interpret user intentions and translate them into movements of the robotic or prosthetic hand.
+- #### Source S1: Development of a Low-Cost Prosthetic Hand
+- **Gesture Classification**: The prosthetic hand can classify five different patterns (gestures) using EMG recordings from three muscles.
+- **Control Mechanism**: These classified gestures are used to control the hand's movements.
+- #### Source S2: EMG Controlled Mobile Robot Equipped with Gripper
+- **Interactive Rehabilitation**: The system responds to specific hand gestures detected through EMG signals.
+- **Gesture Classification**: Hand gestures are classified using a Normal and ... [incomplete data]
+- #### Source S3: Functional Evaluation of a Real-Time EMG Controlled Prosthetic Hand (ENRICH)
+- **Real-Time Control**: ENRICH is a real-time EMG controlled prosthetic hand.
+- **Performance**: Can grasp objects in 250.8 ms, aligning with neuromuscular constraints of a human hand.
+- #### Source S4: Application of EMG Feedback for Hand Prosthesis Control
+- **Force Control**: EMG feedback enhances force control of a myoelectric hand prosthesis.
+- **Feedback Mechanism**: Conveys the magnitude of the EMG signal back to the users via tactile feedback.
+- #### Source S5: Prosthetic Hand Using EMG
+- **Electrode Placement**: Three electrodes (EMG stickers) are placed at 15 different locations on the patient's hand and wrist.
+- **Signal Monitoring**: These electrodes monitor the EMG signals to control the prosthetic hand’s movements.
+- #### Source S6: A Natural Biomimetic Prosthetic Hand with Neuromorphic Control
+- **Biomimetic Hybrid**: The prosthetic hand is biomimetic and controlled using EMG.
+- **Traditional Use**: Upper-limb loss patients traditionally use EMG to control myoelectric prosthetic hands.
+- #### Source S8: Development of Six-Degree-of-Freedom Prosthetic Hand
+- **Integrated Control**: Combines voice recognition with EMG to enhance control accuracy.
+- **User Experience**: Aims to improve user experience by integrating additional control modalities.
+- #### Additional Notes:
+- **Technological Integration**: Combining EMG with other modalities like voice recognition can potentially enhance the functionality and user experience of prosthetic hands.
+- **Real-Time Adaptability**: Real-time EMG control is crucial for the natural and efficient operation of prosthetic hands, aligning closely with human neuromuscular constraints.
+- **Feedback Systems**: Tactile feedback mechanisms based on EMG signals can significantly improve the precision and user satisfaction of prosthetic hand control.
+- ### Reflection and Refinement:
+- **Missing Perspectives**: The notes cover various aspects of EMG-controlled robotic hands, including gesture classification, real-time control, feedback systems, and integration with other technologies.
+- **Verification**: All content is directly related to the control of robotic hands using EMG, ensuring the information stays strictly on topic.
+- These structured bullet points encapsulate the key aspects of robotic hand control using EMG, deriving from the provided sources.
+
+Sources:
+
+S1: [2411.15533] Development of a Low-Cost Prosthetic Hand ...
+URL: https://arxiv.org/abs/2411.15533
+Confidence: 0.8500000000000001
+Snippet: 23 Nov 2024 — The proposed prosthetic hand should be able to accurately classify five different patterns (gestures) using EMG recordings from three muscles and control a ...
+
+S2: EMG controlled mobile robot equipped with gripper ...
+URL: https://www.sciencedirect.com/science/article/pii/S2590123025006413
+Confidence: 0.8
+Snippet: 9 Mac 2025 — This system responds to specific hand gestures detected through EMG signals for interactive rehabilitation. The hand gestures are classified using a Normal and ...
+
+S3: Functional evaluation of a real-time EMG controlled ...
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12034578/
+Confidence: 0.8
+Snippet: 7 Apr 2025 — ENRICH is a real-time EMG controlled prosthetic hand that can grasp objects in 250.8 Inline graphic 1.1 ms, fulfilling the neuromuscular constraint of a human ...
+
+S4: Application of EMG feedback for hand prosthesis control in ...
+URL: https://www.nature.com/articles/s41598-024-80828-x
+Confidence: 0.8
+Snippet: 30 Des 2024 — EMG feedback improves force control of a myoelectric hand prosthesis by conveying the magnitude of the myoelectric signal back to the users via tactile ...
+
+S5: (PDF) Prosthetic Hand Using Emg
+URL: https://www.researchgate.net/publication/350733614_Prosthetic_Hand_Using_Emg
+Confidence: 0.8500000000000001
+Snippet: 6 Ago 2025 — To monitor the impulse, three electrodes (EMG stickers) that read the EMG signal will be placed at [15] different locations on the patient's hand and wrist. ...
+
+S6: A natural biomimetic prosthetic hand with neuromorphic ...
+URL: https://www.science.org/doi/10.1126/sciadv.adr9300
+Confidence: 1.0
+Snippet: 5 Mac 2025 — The biomimetic hybrid robotic hand can also be controlled using EMG . People with upper-limb loss traditionally use EMG to control myoelectric prosthetic hands.
+
+S8: Development of six-degree-of-freedom prosthetic hand ...
+URL: https://www.sciencedirect.com/science/article/abs/pii/S0952197624021080
+Confidence: 0.8
+Snippet: 7 Jan 2025 — This study aims to integrate voice recognition with Electromyography ( EMG ) to enhance control accuracy and user experience in a six-degree-of-freedom prosthetic ...

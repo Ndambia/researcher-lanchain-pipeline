@@ -1,0 +1,46 @@
+2025-09-10 15:10:44,651 - content_pipeline - INFO - Starting pipeline with original query: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:10:44,651 - research - INFO - Processing query topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:10:44,711 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Wheelchair%20CONTRO%20USING%20ECG%20and%20EMG): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:10:44,954 - primp - INFO - response: https://www.bing.com/search?q=Wheelchair+CONTRO+USING+ECG+and+EMG&pq=Wheelchair+CONTRO+USING+ECG+and+EMG&cc=wt&filters=ex1%3A%22ez5_19976_20341%22 200
+2025-09-10 15:10:45,781 - primp - INFO - response: https://yandex.com/search/site/?text=Wheelchair+CONTRO+USING+ECG+and+EMG&web=1&searchid=2484788 200
+2025-09-10 15:10:47,933 - research - INFO - Generating summary for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:10:54,289 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:10:54,315 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:10:54,315 - content_pipeline - INFO - Saving research output to: output\researches\wheelchair_contro_using_ecg_and_emg.txt
+2025-09-10 15:10:54,318 - research - CRITICAL - Topic drift detected! Match ratio: 0.67
+2025-09-10 15:10:54,318 - research - CRITICAL - Query terms: {'contro', 'wheelchair', 'using'}
+2025-09-10 15:10:54,319 - research - CRITICAL - Matching terms: ['contro', 'wheelchair']
+2025-09-10 15:10:54,321 - content_pipeline - INFO - Starting planning phase for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:11:01,763 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:01,788 - content_pipeline - INFO - Starting writing phase for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:11:09,152 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:09,168 - content_pipeline - INFO - Starting enhancement phase for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:11:13,738 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:15,518 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:19,157 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:20,888 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:24,570 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:27,959 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:31,957 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:36,427 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:41,455 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:43,219 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:45,757 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:47,485 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:51,631 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:54,775 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:11:59,549 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:03,829 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:09,533 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:11,559 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:12,986 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:15,409 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:17,459 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:19,994 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:23,760 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:12:23,773 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:13:15,679 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:13:15,952 - content_pipeline - INFO - Starting final reflection for topic: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:13:33,202 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:13:33,234 - content_pipeline - INFO - Validating final topic continuity for: 'Wheelchair CONTRO USING ECG and EMG'
+2025-09-10 15:13:33,235 - content_pipeline - INFO - Topic continuity maintained. Alignment score: 1.00

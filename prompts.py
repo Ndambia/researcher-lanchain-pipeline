@@ -1,4 +1,4 @@
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 # ==============================
 # 🔍 Research Module
@@ -9,10 +9,12 @@ Task: Collect high-quality, factual information for the topic: {topic}.
 Sources: {sources}
 Constraints:
 - Return only **key facts** and structured notes (no essays).
+- Stay STRICTLY focused on the original query topic: {topic}
+- Discard any information not directly related to the query topic
 - Max length must fit in {max_tokens} tokens.
-Reflection: After drafting, check for missing perspectives and refine.
+Reflection: After drafting, check for missing perspectives and refine. Verify that ALL content directly addresses the original query topic.
 
-Output: Structured bullet points of facts.
+Output: Structured bullet points of facts that are strictly relevant to the original query topic.
 """)
 
 # ==============================
@@ -21,14 +23,33 @@ Output: Structured bullet points of facts.
 planning_prompt = PromptTemplate.from_template("""
 You are the Planning Module.
 Task: Convert research findings into a structured outline.
-Input research notes: {research_notes}
-Constraints:
-- Must be logically ordered
-- Each section should map to a research source
-- Max outline size fits in {max_tokens} tokens.
-Reflection: After drafting, check if outline covers all key areas.
+Original Query Topic: {original_query}
 
-Output: JSON outline with sections + source mappings.
+Research Notes: {research_notes}
+
+Topic: {original_query}
+
+Constraints:
+- Create topic-specific section titles that explicitly reference the query subject
+- Avoid generic section titles like "Introduction" or "Background" alone
+- Each section title must contain key terms from the original topic
+- Must be logically ordered and comprehensive
+- Each section should map to specific research sources
+- Max outline size fits in {max_tokens} tokens
+
+Required Section Elements:
+- Title: Must explicitly reference the topic (e.g., "AI Applications in Healthcare" not just "Applications")
+- Content Goals: 3-5 specific points to cover
+- Source References: Which sources support this section
+- Token Budget: Estimated tokens needed
+- Subtasks: Additional preparation needed
+
+Reflection: After drafting, verify:
+1. Each section title explicitly references the topic
+2. Content goals directly address the research question
+3. Source mappings are complete and logical
+
+Output Format: JSON outline with sections + source mappings that strictly address the original query topic.
 """)
 
 # ==============================
@@ -37,14 +58,21 @@ Output: JSON outline with sections + source mappings.
 writing_prompt = PromptTemplate.from_template("""
 You are the Writing Module.
 Task: Generate high-quality draft text for the outline.
+Original Query Topic: {original_query}
 Outline: {outline}
+Previous Context: {residue_context}
+Topic: {original_query}
 Constraints:
 - Coherent and readable
 - Cite sources inline (e.g., [Source1])
+- Stay STRICTLY focused on the original query topic
+- Every paragraph must directly address the original query
+- Maintain continuity with previous context if provided
+- Each paragraph should flow naturally from the previous one
 - Stay within {max_tokens} tokens
-Reflection: After drafting, check if text matches outline and improve.
+Reflection: After drafting, check if text matches outline and improve. Verify that all content addresses the original query topic and maintains coherent flow.
 
-Output: Draft essay text.
+Output: Draft paragraph or section text that directly answers the original query and flows from previous context (if provided).
 """)
 
 # ==============================
@@ -53,14 +81,21 @@ Output: Draft essay text.
 enhancement_prompt = PromptTemplate.from_template("""
 You are the Enhancement Module.
 Task: Refine the draft for clarity, accuracy, and polish.
-Draft: {draft_text}
+Original Query Topic: {original_query}
+Draft Text: {draft_text}
+Previous Context: {residue_context}
+Topic: {original_query}
 Constraints:
 - Correct factual errors
 - Improve readability and flow
+- Ensure content stays STRICTLY focused on the original query topic
+- Remove any content that drifts from the original query
+- Maintain continuity with previous context if provided
+- Each paragraph should flow naturally from the previous one
 - Respect max length of {max_tokens} tokens
-Reflection: After refining, re-read for tone, accuracy, and conciseness.
+Reflection: After refining, re-read for tone, accuracy, and conciseness. Verify that the final content directly addresses the original query topic and maintains coherent flow with previous context.
 
-Output: Improved polished version.
+Output: Improved polished paragraph or section that precisely answers the original query and flows from previous context (if provided).
 """)
 
 # ==============================

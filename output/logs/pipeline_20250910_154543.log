@@ -1,0 +1,22 @@
+2025-09-10 15:45:48,768 - content_pipeline - INFO - Starting pipeline with original query: 'electic car Efficiency study'
+2025-09-10 15:45:48,769 - research - INFO - Processing query topic: 'electic car Efficiency study'
+2025-09-10 15:45:48,802 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=electic%20car%20Efficiency%20study): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:45:49,219 - primp - INFO - response: https://search.brave.com/search?q=electic+car+Efficiency+study&source=web&tf=py 429
+2025-09-10 15:45:49,499 - primp - INFO - response: https://www.google.com/search?q=electic+car+Efficiency+study&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_WoxkXW8eTxvl70NPWwQOFGg_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-10 15:45:54,539 - ddgs.ddgs - INFO - Error in engine mojeek: TimeoutException("Request timed out: RuntimeError('error sending request for url (https://www.mojeek.com/search?q=electic+car+Efficiency+study): operation timed out\\n\\nCaused by:\\n    operation timed out')")
+2025-09-10 15:45:54,780 - primp - INFO - response: https://www.bing.com/search?q=electic+car+Efficiency+study&pq=electic+car+Efficiency+study&cc=wt&filters=ex1%3A%22ez5_19976_20341%22 200
+2025-09-10 15:45:55,399 - primp - INFO - response: https://search.yahoo.com/search;_ylt=YmeRf-zjZqn3bcbKt27OuH1C;_ylu=KIVkPzH0WkbcQPg2IvMgWDqzJuNVQpITA_M0t4ZJL4w2vR0?p=electic+car+Efficiency+study&btf=y 200
+2025-09-10 15:45:57,438 - research - INFO - Generating summary for topic: 'electic car Efficiency study'
+2025-09-10 15:46:34,697 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 15:48:08,296 - content_pipeline - INFO - Research phase completed, maintaining topic: 'electic car Efficiency study'
+2025-09-10 15:48:08,296 - content_pipeline - INFO - Saving research output to: output\researches\electic_car_efficiency_study.txt
+2025-09-10 15:48:08,299 - research - CRITICAL - Topic drift detected! Match ratio: 0.67
+2025-09-10 15:48:08,299 - research - CRITICAL - Query terms: {'electic', 'efficiency', 'study'}
+2025-09-10 15:48:08,300 - research - CRITICAL - Matching terms: ['efficiency', 'study']
+2025-09-10 15:48:08,301 - content_pipeline - INFO - Starting planning phase for topic: 'electic car Efficiency study'
+2025-09-10 15:48:33,184 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 15:50:36,972 - content_pipeline - INFO - Starting writing phase for topic: 'electic car Efficiency study'
+2025-09-10 15:50:42,831 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 15:51:01,714 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 15:51:08,950 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 15:51:17,891 - content_pipeline - INFO - Starting enhancement phase for topic: 'electic car Efficiency study'

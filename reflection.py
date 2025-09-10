@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Union
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from core import (
     Module, ResearchOutput, PlanningOutput, 
     WritingOutput, EnhancementOutput, ReflectionOutput,
@@ -48,13 +48,14 @@ class ReflectionModule(Module):
         truncated_input = truncate_text(input_text, available_input_tokens)
 
         # Generate reflection using the LLM
-        reflection_json_str = llm.predict(
+        response = llm.invoke(
             self.prompt.format(
                 module_output=truncated_input,
                 max_tokens=max_output_tokens
             ),
             max_tokens=max_output_tokens # Pass max_tokens to LLM call
         )
+        reflection_json_str = response.content  # Extract content from AIMessage object
         
         # TODO: Parse the JSON string into ReflectionOutput dataclass
         # This is a mock implementation that adapts to different input types

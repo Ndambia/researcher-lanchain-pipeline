@@ -1,0 +1,14 @@
+2025-09-10 16:18:30,161 - content_pipeline - INFO - Starting pipeline with original query: 'test topic'
+2025-09-10 16:18:30,162 - research - INFO - Processing query topic: 'test topic'
+2025-09-10 16:18:30,195 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=test%20topic): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 16:18:30,826 - primp - INFO - response: https://www.google.com/search?q=test+topic&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_Ltxs2HfAGhiNVlcfw1C3NPQ_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-10 16:18:31,428 - primp - INFO - response: https://yandex.com/search/site/?text=test+topic&web=1&searchid=9049016 200
+2025-09-10 16:18:32,968 - research - INFO - Generating summary for topic: 'test topic'
+2025-09-10 16:18:38,603 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:19:44,934 - content_pipeline - INFO - Research phase completed, maintaining topic: 'test topic'
+2025-09-10 16:19:44,934 - content_pipeline - INFO - Saving research output to: output\researches\test_topic.txt
+2025-09-10 16:19:44,937 - content_pipeline - INFO - Starting planning phase for topic: 'test topic'
+2025-09-10 16:19:58,271 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:21:40,842 - content_pipeline - INFO - Starting writing phase for topic: 'test topic'
+2025-09-10 16:21:47,768 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-10 16:22:59,895 - content_pipeline - INFO - Starting enhancement phase for topic: 'test topic'

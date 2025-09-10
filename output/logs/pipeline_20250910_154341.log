@@ -1,0 +1,5 @@
+2025-09-10 15:43:52,249 - content_pipeline - INFO - Starting pipeline with original query: 'electic car Efficiency study'
+2025-09-10 15:43:52,249 - research - INFO - Processing query topic: 'electic car Efficiency study'
+2025-09-10 15:43:52,424 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=electic%20car%20Efficiency%20study): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:43:53,654 - primp - INFO - response: https://search.brave.com/search?q=electic+car+Efficiency+study&source=web&tf=py 200
+2025-09-10 15:43:58,773 - research - INFO - Generating summary for topic: 'electic car Efficiency study'

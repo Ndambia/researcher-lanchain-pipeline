@@ -1,0 +1,40 @@
+2025-09-10 14:41:01,291 - content_pipeline - INFO - Starting pipeline with original query: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:01,291 - research - INFO - Processing query topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:01,487 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=ROBOTIC%20HAND%20CONTRO%20USING%20EMG): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 14:41:01,733 - primp - INFO - response: https://www.bing.com/search?q=ROBOTIC+HAND+CONTRO+USING+EMG&pq=ROBOTIC+HAND+CONTRO+USING+EMG&cc=wt&filters=ex1%3A%22ez5_19976_20341%22 200
+2025-09-10 14:41:01,975 - primp - INFO - response: https://www.google.com/search?q=ROBOTIC+HAND+CONTRO+USING+EMG&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_gwe3OWPWJlowiiyBvJAxyII_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-10 14:41:04,194 - research - INFO - Generating summary for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:16,828 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:16,859 - content_pipeline - INFO - Research phase completed, maintaining topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:16,859 - content_pipeline - INFO - Saving research output to: output\researches\robotic_hand_contro_using_emg.txt
+2025-09-10 14:41:16,863 - content_pipeline - INFO - Starting planning phase for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:24,033 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:24,036 - content_pipeline - INFO - Starting writing phase for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:32,735 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:32,738 - content_pipeline - INFO - Starting enhancement phase for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:41:36,969 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:38,639 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:41,712 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:43,803 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:46,028 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:48,754 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:52,265 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:57,112 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:41:59,282 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:00,484 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:03,389 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:04,773 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:09,560 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:14,072 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:18,314 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:20,482 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:22,264 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:24,453 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:26,081 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:28,096 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:28,099 - content_pipeline - INFO - Starting grammar and style phase for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:42:54,653 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:42:54,816 - content_pipeline - INFO - Starting final reflection for topic: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:43:09,989 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 14:43:09,994 - content_pipeline - INFO - Validating final topic continuity for: 'ROBOTIC HAND CONTRO USING EMG'
+2025-09-10 14:43:09,995 - content_pipeline - INFO - Topic continuity maintained. Alignment score: 1.00

@@ -57,15 +57,18 @@ class TestLLMConfigurations(unittest.TestCase):
         self.assertEqual(llm.max_tokens, 500)
         
         # Mock API call
-        with patch('langchain.chat_models.ChatOpenAI.predict') as mock_predict:
-            mock_predict.return_value = "Test response"
+        with patch('langchain.chat_models.ChatOpenAI.invoke') as mock_invoke:
+            # Create a mock AIMessage
+            mock_message = MagicMock()
+            mock_message.content = "Test response"
+            mock_invoke.return_value = mock_message
             
             # Test prediction
-            response = llm.predict("Test prompt", max_tokens=100) # Pass dynamic max_tokens
-            self.assertEqual(response, "Test response")
+            response = llm.invoke("Test prompt", max_tokens=100) # Pass dynamic max_tokens
+            self.assertEqual(response.content, "Test response")
             
             # Verify API was called correctly with dynamic max_tokens
-            mock_predict.assert_called_once_with("Test prompt", max_tokens=100)
+            mock_invoke.assert_called_once_with("Test prompt", max_tokens=100)
     
     def test_local_llm_configuration(self):
         """Test local LLM configuration and server management."""
@@ -81,11 +84,14 @@ class TestLLMConfigurations(unittest.TestCase):
         # Mock server operations
         with patch('llm_server.LLMServer.start') as mock_start, \
              patch('llm_server.LLMServer.is_running') as mock_is_running, \
-             patch('langchain.chat_models.ChatOpenAI.predict') as mock_predict: # Mock ChatOpenAI.predict for local LLM
+             patch('langchain.chat_models.ChatOpenAI.invoke') as mock_invoke: # Mock ChatOpenAI.invoke for local LLM
             
             # Setup mock behaviors
             mock_is_running.return_value = True
-            mock_predict.return_value = "Test response from local LLM."
+            # Create a mock AIMessage
+            mock_message = MagicMock()
+            mock_message.content = "Test response from local LLM."
+            mock_invoke.return_value = mock_message
             
             # Get LLM instance (should start server)
             llm = config_manager.get_llm()
@@ -99,11 +105,11 @@ class TestLLMConfigurations(unittest.TestCase):
             self.assertEqual(llm.max_tokens, 1000)
             
             # Test prediction
-            response = llm.predict("Test prompt for local LLM", max_tokens=500) # Pass dynamic max_tokens
-            self.assertEqual(response, "Test response from local LLM.")
+            response = llm.invoke("Test prompt for local LLM", max_tokens=500) # Pass dynamic max_tokens
+            self.assertEqual(response.content, "Test response from local LLM.")
             
             # Verify API was called correctly with dynamic max_tokens
-            mock_predict.assert_called_once_with("Test prompt for local LLM", max_tokens=500)
+            mock_invoke.assert_called_once_with("Test prompt for local LLM", max_tokens=500)
     
     def test_llm_switching(self):
         """Test switching between different LLM providers."""

@@ -1,0 +1,6 @@
+2025-09-10 15:40:59,365 - content_pipeline - INFO - Starting pipeline with original query: 'electic car Efficiency study'
+2025-09-10 15:40:59,368 - research - INFO - Processing query topic: 'electic car Efficiency study'
+2025-09-10 15:40:59,470 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=electic%20car%20Efficiency%20study): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:41:00,394 - primp - INFO - response: https://search.yahoo.com/search;_ylt=KlXFFC72rqneS3Q0g8B6TWay;_ylu=zPKdDHtBj8gjV9BrnVTwKR2B8bl1rCZrenj0Ulw1JiVizCU?p=electic+car+Efficiency+study&btf=y 200
+2025-09-10 15:41:01,030 - primp - INFO - response: https://www.mojeek.com/search?q=electic+car+Efficiency+study 200
+2025-09-10 15:41:03,114 - research - INFO - Generating summary for topic: 'electic car Efficiency study'

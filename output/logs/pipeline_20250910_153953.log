@@ -1,0 +1,5 @@
+2025-09-10 15:40:05,346 - content_pipeline - INFO - Starting pipeline with original query: 'electic car Efficiency study'
+2025-09-10 15:40:05,348 - research - INFO - Processing query topic: 'electic car Efficiency study'
+2025-09-10 15:40:05,423 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=electic%20car%20Efficiency%20study): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:40:06,187 - primp - INFO - response: https://www.google.com/search?q=electic+car+Efficiency+study&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_me5fh2BJhb5NEoQTJfssIXo_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-10 15:40:06,255 - primp - INFO - response: https://search.yahoo.com/search;_ylt=8B1hyHQLuU-AumGHBF1PtIwT;_ylu=5kIC9Q8V-x9m_1ZXETTmsTTFmckPC-yAQiR7c6uv4iDdZ_M?p=electic+car+Efficiency+study&btf=y 200

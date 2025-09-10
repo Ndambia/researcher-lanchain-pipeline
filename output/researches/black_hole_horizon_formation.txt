@@ -1,0 +1,79 @@
+Research Query: Black hole horizon formation
+
+Research Summary:
+- ### Key Facts and Structured Notes on Black Hole Horizon Formation
+- #### General Information:
+- **Definition**: A black hole is an astronomical body with a gravitational pull so strong that nothing, not even light, can escape from it.
+- **Theory of General Relativity**: Predicts that a sufficiently compact mass will form a black hole.
+- **Event Horizon**: The boundary of no escape, beyond which nothing can return.
+- #### Horizon Formation Conditions:
+- **Reissner-Nordström Black Hole**:
+- A study analyzed the horizon formation condition for a four-dimensional black hole with a specific density distribution.
+- #### Observational Perspective:
+- **Flat Space Observer**:
+- An observer in flat space perceives objects approaching the event horizon as getting stuck, never actually crossing it.
+- #### Analogue Models:
+- **Sonic Black Hole Horizon Formation**:
+- Formation of a sonic black hole horizon can be modeled using Bose-Einstein condensates incorporating higher-order nonlinear interactions.
+- **Black and White Hole Horizons**:
+- Dynamics of black hole horizon formation can involve the spontaneous formation of an event horizon, influenced by black hole entropy.
+- Conversely, white hole entropy does not favor such formation.
+- #### Quantum and Gravitational Collapse Studies:
+- **Perturbative Quantum Consistency**:
+- Studies on the prelude to black hole formation involve a suspended shell of physical matter.
+- The shell's collapse is halted just before horizon formation.
+- **Gravitational Collapse in AdS Background**:
+- Evolution of the apparent horizon is studied to signal black hole formation.
+- Thermalization time is dependent on the radius of the initial black hole event horizon.
+- #### Simulation and Modeling:
+- **Classical Gravitational Collapse**:
+- Simulations provide insights into the causal nature of horizons and the dynamics of their formation during gravitational collapse.
+- ### Summary:
+- Black hole horizon formation is a complex process involving theoretical, observational, and simulation studies.
+- Key aspects include the conditions under which horizons form, observational perspectives, and both classical and quantum dynamics.
+- Analogue models using various physical systems (like Bose-Einstein condensates) help in understanding horizon formation.
+- ### Reflection:
+- Ensured coverage of various perspectives (theoretical, observational, analogue models, and quantum studies).
+- Cross-checked to include only directly relevant points about black hole horizon formation.
+
+Sources:
+
+S1: Black hole - Wikipedia
+URL: https://en.wikipedia.org/wiki/Black_hole
+Confidence: 0.8
+Snippet: A black hole is an astronomical body so dense that its gravity prevents anything from escaping, even light. Albert Einstein's theory of general relativity predicts that a sufficiently compact mass will form a black hole .[4] The boundary of no escape is called the event horizon .
+
+S2: Reissner-Nortstrøm black hole and horizon formation condition
+URL: https://arxiv.org/pdf/1603.09248
+Confidence: 1.0
+Snippet: We also analyzed a four-dimensional black hole with a source whose density distribution is an extension of the fuzzy disc, and investigated the horizon formation condition for it.
+
+S3: general relativity - Black Hole Formation -- How Can an Event...
+URL: https://physics.stackexchange.com/questions/819360/black-hole-formation-how-can-an-event-horizon-be-observed-to-grow
+Confidence: 0.9500000000000002
+Snippet: This is a question about black hole formation .Anything falling into the black hole that doesn't cross the event horizon eventually ends up in flat space again. So when it's all over, the flat space observer says, "I saw you get stuck at the event horizon but you never crossed it.
+
+S4: Sonic black hole horizon formation for Bose-Einstein condensates...
+URL: https://pure.hw.ac.uk/ws/portalfiles/portal/26034023/1.5124934.pdf
+Confidence: 1.0
+Snippet: Our calculation for the sonic black hole horizon . formation of Bose-Einstein condensates incorporating higher-order. nonlinear interactions is based on the equation model (2). horizon formation marks the appearance of the sonic black hole .
+
+S5: (PDF) Formation Dynamics of Black - and White- Hole Horizons in an...
+URL: https://www.researchgate.net/publication/343349366_Formation_Dynamics_of_Black-_and_White-Hole_Horizons_in_an_Analogue_Gravity_Model
+Confidence: 1.0
+Snippet: 5. Black Hole Formation . We now examine the formation dynamics of an event horizon in this analogue model. black - hole entropy allows for the spontaneous formation of an horizon , while the negative white- hole . entropy does not.
+
+S6: Perturbative quantum consistency near black - hole horizon formation
+URL: https://journals.aps.org/prd/abstract/10.1103/PhysRevD.104.125007
+Confidence: 1.0
+Snippet: We study the prelude to black - hole formation using a suspended shell composed of physical matter that fulfills the dominant energy condition. Here, the collapse of the shell is brought to rest when the formation of the horizon is imminent but has not yet occurred.
+
+S7: (PDF) Gravitational collapse in the AdS background and the black hole ...
+URL: https://www.academia.edu/50846242/Gravitational_collapse_in_the_AdS_background_and_the_black_hole_formation
+Confidence: 0.9500000000000002
+Snippet: By studying the evolution of the apparent horizon , signaling the formation of a black hole , at different times we see how asymptotically an event horizon forms. The dependence of the thermalization time on the radius of the initial black hole event horizon is also studied.
+
+S8: Horizons TEXAS 2015
+URL: https://indico.cern.ch/event/336103/contributions/786800/attachments/1221949/1786912/01-1755-Musco-The_nature_of_trapping_horizons.pdf
+Confidence: 0.9
+Snippet: • black hole horizons (ingoing/outgoing) • cosmological horizon • Causal nature of the horizons • Results of simulations of classical gravitational collapse • Conclusions. Background model.

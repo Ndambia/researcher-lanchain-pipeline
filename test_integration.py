@@ -17,8 +17,8 @@ class TestModuleIntegration(unittest.TestCase):
         os.environ["OPENAI_MODEL_NAME"] = "gpt-3.5-turbo"
         os.environ["OPENAI_MAX_OUTPUT_TOKENS"] = "500"
         os.environ["OPENAI_MAX_CONTEXT_TOKENS"] = "4096"
-        os.environ["DEFAULT_SEARCH_PROVIDER"] = "serper"
-        os.environ["SERPER_API_KEY"] = "test-serper-key"
+        os.environ["DEFAULT_SEARCH_PROVIDER"] = "duckduckgo"
+        # DuckDuckGo doesn't need an API key
         config_manager._load_config() # Reload config with test env vars
 
         # Mock LLM and search client for predictable results
@@ -28,7 +28,7 @@ class TestModuleIntegration(unittest.TestCase):
         self.mock_llm_class.return_value = self.mock_llm_instance
         self.mock_llm_instance.predict.return_value = "Mocked LLM response."
 
-        self.mock_search_patch = patch('config.GoogleSerperAPIWrapper')
+        self.mock_search_patch = patch('config.DuckDuckGoSearchAPIWrapper')
         self.mock_search_class = self.mock_search_patch.start()
         self.mock_search_instance = MagicMock()
         self.mock_search_class.return_value = self.mock_search_instance
@@ -42,9 +42,9 @@ class TestModuleIntegration(unittest.TestCase):
         self.mock_llm_patch.stop()
         self.mock_search_patch.stop()
         # Clear environment variables set for testing
-        for key in ["DEFAULT_LLM_PROVIDER", "OPENAI_API_KEY", "OPENAI_MODEL_NAME", 
+        for key in ["DEFAULT_LLM_PROVIDER", "OPENAI_API_KEY", "OPENAI_MODEL_NAME",
                     "OPENAI_MAX_OUTPUT_TOKENS", "OPENAI_MAX_CONTEXT_TOKENS",
-                    "DEFAULT_SEARCH_PROVIDER", "SERPER_API_KEY"]:
+                    "DEFAULT_SEARCH_PROVIDER"]:  # Removed SERPER_API_KEY as it's no longer used
             if key in os.environ:
                 del os.environ[key]
         config_manager._load_config() # Reload original config

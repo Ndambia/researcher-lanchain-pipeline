@@ -1,0 +1,13 @@
+2025-09-10 15:30:14,206 - content_pipeline - INFO - Starting pipeline with original query: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:14,207 - research - INFO - Processing query topic: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:14,254 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Wheelchair%20CONTRO%20USING%20ECG%20): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-10 15:30:15,431 - primp - INFO - response: https://yandex.com/search/site/?text=Wheelchair+CONTRO+USING+ECG+&web=1&searchid=9653865 200
+2025-09-10 15:30:15,481 - primp - INFO - response: https://www.mojeek.com/search?q=Wheelchair+CONTRO+USING+ECG+ 200
+2025-09-10 15:30:16,912 - research - INFO - Generating summary for topic: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:23,775 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:30:23,784 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:23,785 - content_pipeline - INFO - Saving research output to: output\researches\wheelchair_contro_using_ecg.txt
+2025-09-10 15:30:23,786 - content_pipeline - INFO - Starting planning phase for topic: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:33,874 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-10 15:30:33,895 - content_pipeline - INFO - Starting writing phase for topic: 'Wheelchair CONTRO USING ECG '
+2025-09-10 15:30:43,428 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
