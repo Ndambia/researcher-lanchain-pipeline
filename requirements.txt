@@ -1,0 +1,7 @@
+langchain
+python-dotenv
+tiktoken
+requests
+openai
+langchain-community
+tavily-python
