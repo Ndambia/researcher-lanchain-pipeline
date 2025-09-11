@@ -48,13 +48,17 @@ class ReflectionModule(Module):
         truncated_input = truncate_text(input_text, available_input_tokens)
 
         # Generate reflection using the LLM
-        response = llm.invoke(
-            self.prompt.format(
-                module_output=truncated_input,
-                max_tokens=max_output_tokens
-            ),
-            max_tokens=max_output_tokens # Pass max_tokens to LLM call
+        prompt_text = self.prompt.format(
+            module_output=truncated_input,
+            max_tokens=max_output_tokens
         )
+        
+        # For Ollama, don't pass max_tokens parameter
+        if config_manager.config.provider == "ollama":
+            response = llm.invoke(prompt_text)
+        else:
+            response = llm.invoke(prompt_text, max_tokens=max_output_tokens)
+            
         reflection_json_str = response.content  # Extract content from AIMessage object
         
         # TODO: Parse the JSON string into ReflectionOutput dataclass

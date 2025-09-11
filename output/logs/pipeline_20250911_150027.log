@@ -1,0 +1,23 @@
+2025-09-11 15:00:29,928 - content_pipeline - INFO - Starting pipeline with original query: 'Effects of drug abuse'
+2025-09-11 15:00:29,928 - research - INFO - Processing query topic: 'Effects of drug abuse'
+2025-09-11 15:00:29,961 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Effects%20of%20drug%20abuse): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-11 15:00:30,641 - primp - INFO - response: https://search.brave.com/search?q=Effects+of+drug+abuse&source=web&tf=py 200
+2025-09-11 15:00:31,014 - primp - INFO - response: https://yandex.com/search/site/?text=Effects+of+drug+abuse&web=1&searchid=9725143 200
+2025-09-11 15:00:32,829 - research - INFO - Generating summary for topic: 'Effects of drug abuse'
+2025-09-11 15:00:40,787 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:00:40,801 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Effects of drug abuse'
+2025-09-11 15:00:40,802 - content_pipeline - INFO - Saving research output to: output\researches\effects_of_drug_abuse.txt
+2025-09-11 15:00:40,804 - content_pipeline - INFO - Starting planning phase for topic: 'Effects of drug abuse'
+2025-09-11 15:00:50,015 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:00:50,020 - content_pipeline - INFO - Starting writing phase for topic: 'Effects of drug abuse'
+2025-09-11 15:00:54,047 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:00:54,052 - content_pipeline - INFO - Starting enhancement phase for topic: 'Effects of drug abuse'
+2025-09-11 15:00:57,759 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:00:59,597 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:01:02,236 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:01:02,239 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Effects of drug abuse'
+2025-09-11 15:01:08,097 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:01:08,101 - content_pipeline - INFO - Starting final reflection for topic: 'Effects of drug abuse'
+2025-09-11 15:01:17,216 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:01:17,220 - content_pipeline - INFO - Validating final topic continuity for: 'Effects of drug abuse'
+2025-09-11 15:01:17,220 - content_pipeline - INFO - Topic continuity maintained. Alignment score: 1.00

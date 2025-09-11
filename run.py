@@ -22,10 +22,12 @@ import reflection
 OUTPUT_DIR = "output"
 RESEARCH_DIR = os.path.join(OUTPUT_DIR, "researches")
 LOGS_DIR = os.path.join(OUTPUT_DIR, "logs")
+FINAL_REPORT_DIR = os.path.join(OUTPUT_DIR, "Final Report")
 
 # Ensure output directories exist
 ensure_directory(RESEARCH_DIR)
 ensure_directory(LOGS_DIR)
+ensure_directory(FINAL_REPORT_DIR)
 
 # Configure logging
 current_time = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -121,7 +123,21 @@ def main():
                 )
                 break
             elif provider_choice == "2":
-                # Keep existing OpenAI configuration
+                # Configure for OpenAI
+                try:
+                    config_manager.update_config(
+                        provider="openai",
+                        model_name=os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo"),
+                        api_key=os.getenv("OPENAI_API_KEY"),  # Explicitly include the API key
+                        api_base=os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1"),
+                        additional_params={
+                            "temperature": 0.7
+                        }
+                    )
+                    print(f"LLM provider set to {config_manager.config.provider} with model: {config_manager.config.model_name}")
+                except Exception as e:
+                    print(f"Failed to set OpenAI provider: {e}")
+                    continue  # Stay in the loop to let the user choose again
                 break
             else:
                 print("Please enter 1 or 2.")
@@ -263,15 +279,27 @@ def main():
         print("Final System Reflection Score:", final_reflection.score)
         print("Final Suggested Actions:", final_reflection.suggested_actions)
         
-        # Save the final enhanced content
-        output_path = args.output if args.output != "output.md" else os.path.join(OUTPUT_DIR, "output.md")
+        # Save the final enhanced content to the Final Report directory with query name
+        final_report_filename = f"{sanitize_filename(args.query)}.md"
+        final_report_path = os.path.join(FINAL_REPORT_DIR, final_report_filename)
+        
+        # Override with custom path if specified and not the default
+        output_path = args.output if args.output != "output.md" else final_report_path
+        
         print(f"\n--- Saving Final Output ---")
         try:
             with open(output_path, 'w', encoding='utf-8') as f:
                 f.write(style_output.final_text)
             print(f"Final content saved to: {os.path.abspath(output_path)}")
+            
+            # If using a custom path, also save to the standard Final Report directory
+            if output_path != final_report_path:
+                with open(final_report_path, 'w', encoding='utf-8') as f:
+                    f.write(style_output.final_text)
+                print(f"Final report also saved to: {os.path.abspath(final_report_path)}")
         except Exception as e:
             print(f"Error saving output file: {e}")
+            logger.error(f"Error saving output file: {e}")
             
         # Final topic continuity validation
         logger.info(f"Validating final topic continuity for: '{args.query}'")

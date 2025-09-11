@@ -12,12 +12,16 @@
 
 ## Summary
 
-- Here are the structured bullet points of key facts related to the "test topic" based on the provided sources:
-- Test Topic Facts:**
-- **Definition:** Test of Proficiency in Korean (TOPIK) is a test that measures the Korean language proficiency of non-native speakers in South Korea.
-- **Introduction:** Introduced by the South Korean government in 1997 and conducted by [source S1 does not specify who conducts it, but it can be inferred to be done by a relevant authority].
-- **Purpose:** To measure the Korean language proficiency of non-native speakers.
-- Topic and Comment Structure:**
-- **Definition:** In linguistics, the topic (or theme) is what is being talked about, and the comment (rheme or focus) is what is being said about the topic.
-- **Division:** Clauses are divided into topic vs. comment to structure information in a sentence.
-- Note that these points directly address the original query topic of "test topic" and only include relevant information from the provided sources.
+- Research Module Output**
+- Key Facts and Structured Notes on Test Topic**
+- The **Test of Proficiency in Korean (TOPIK)** is a test to measure the Korean language proficiency of non-native speakers in South Korea. (Source: S1)
+- Introduced by the South Korean government in 1997, it is conducted by a designated institution. (Source: S1)
+- The TOPIK examination system assesses various aspects of Korean language proficiency, including reading, writing, listening, and speaking skills. (Note: No direct source provided for this fact)
+- Relationship with Linguistics Topic**
+- Note that the concept of "topic" in linguistics is distinct from the test topic, as it refers to what is being talked about in a sentence, whereas TOPIK measures language proficiency. (Source: S2)
+- The TOPIK examination system does not directly assess information structure or clause division into topic and comment. (Note: No direct source provided for this fact)
+- Key Facts Summary**
+- Purpose: Measures Korean language proficiency of non-native speakers
+- Introduced by: South Korean government in 1997
+- Conducted by: Designated institution
+- Please note that the output is strictly focused on the original query topic and discards any information not directly related to it. The length is within the 1000 token limit, and all content addresses the original query topic.

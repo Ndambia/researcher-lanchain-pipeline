@@ -1,0 +1,13 @@
+2025-09-11 14:49:43,737 - content_pipeline - INFO - Starting pipeline with original query: 'Effects of drug abuse'
+2025-09-11 14:49:43,737 - research - INFO - Processing query topic: 'Effects of drug abuse'
+2025-09-11 14:49:43,986 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Effects%20of%20drug%20abuse): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-11 14:49:44,932 - primp - INFO - response: https://search.brave.com/search?q=Effects+of+drug+abuse&source=web&tf=py 200
+2025-09-11 14:49:45,314 - primp - INFO - response: https://www.mojeek.com/search?q=Effects+of+drug+abuse 200
+2025-09-11 14:49:47,210 - research - INFO - Generating summary for topic: 'Effects of drug abuse'
+2025-09-11 14:50:01,657 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 14:50:01,670 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Effects of drug abuse'
+2025-09-11 14:50:01,671 - content_pipeline - INFO - Saving research output to: output\researches\effects_of_drug_abuse.txt
+2025-09-11 14:50:01,672 - research - CRITICAL - Topic drift detected! Match ratio: 0.00
+2025-09-11 14:50:01,672 - research - CRITICAL - Query terms: {'drug', 'effects', 'abuse'}
+2025-09-11 14:50:01,673 - research - CRITICAL - Matching terms: []
+2025-09-11 14:50:01,673 - content_pipeline - INFO - Starting planning phase for topic: 'Effects of drug abuse'

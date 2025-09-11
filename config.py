@@ -24,13 +24,48 @@ load_dotenv()
 @dataclass
 class LLMConfig:
     """Configuration for LLM backends."""
-    provider: str  # 'openai', 'local', etc.
+    provider: str  # 'openai', 'local', 'ollama', etc.
     model_name: str
     api_key: Optional[str] = None
     api_base: Optional[str] = None
     max_output_tokens: int = 2000  # Max tokens for LLM output
     max_context_tokens: int = 4096 # Total context window (input + output)
     additional_params: Dict[str, Any] = field(default_factory=dict)
+    
+    def validate(self) -> bool:
+        """Validate the configuration based on provider type."""
+        if self.provider == "openai":
+            return self._validate_openai()
+        elif self.provider == "local":
+            return self._validate_local()
+        elif self.provider == "ollama":
+            return self._validate_ollama()
+        else:
+            raise ValueError(f"Unsupported LLM provider: {self.provider}")
+    
+    def _validate_openai(self) -> bool:
+        """Validate OpenAI configuration."""
+        if not self.api_key:
+            raise ValueError("API key is required for OpenAI provider")
+        if not self.model_name:
+            raise ValueError("Model name is required for OpenAI provider")
+        return True
+        
+    def _validate_local(self) -> bool:
+        """Validate local LLM configuration."""
+        if not self.model_name:
+            raise ValueError("Model path is required for local LLM provider")
+        if not self.api_base:
+            raise ValueError("API base URL is required for local LLM provider")
+        return True
+        
+    def _validate_ollama(self) -> bool:
+        """Validate Ollama configuration."""
+        if not self.model_name:
+            raise ValueError("Model name is required for Ollama provider")
+        if not self.api_base:
+            raise ValueError("API base URL is required for Ollama provider")
+        return True
 
 class ConfigManager:
     """Manages LLM configuration settings."""
@@ -119,6 +154,9 @@ class ConfigManager:
             raise ValueError(f"Unsupported LLM provider: {provider}")
         
         self.config = LLMConfig(**config_data)
+        
+        # Validate the configuration
+        self.config.validate()
     
     def save_config(self) -> None:
         """Save current configuration to file."""
@@ -137,18 +175,124 @@ class ConfigManager:
                 json.dump(config_data, f, indent=2)
     
     def update_config(self, **kwargs) -> None:
-        """Update configuration settings."""
-        if self.config:
+        """Update configuration settings with provider-specific defaults."""
+        if not self.config:
+            self._load_config()
+            
+        # If provider is changing, set provider-specific defaults
+        if 'provider' in kwargs and kwargs['provider'] != self.config.provider:
+            provider = kwargs['provider']
+            # Reset config with provider-specific defaults
+            if provider == "openai":
+                self._set_openai_defaults(kwargs)
+            elif provider == "local":
+                self._set_local_defaults(kwargs)
+            elif provider == "ollama":
+                self._set_ollama_defaults(kwargs)
+            else:
+                raise ValueError(f"Unsupported LLM provider: {provider}")
+        else:
+            # Just update the specified parameters
             for key, value in kwargs.items():
                 if hasattr(self.config, key):
                     setattr(self.config, key, value)
                 elif key == "additional_params" and isinstance(value, dict):
                     self.config.additional_params.update(value)
-            self.save_config()
+        
+        # Validate the updated configuration
+        self.config.validate()
+        
+        # Save the configuration
+        self.save_config()
+    
+    def _set_openai_defaults(self, kwargs):
+        """Set OpenAI-specific default configuration values."""
+        # Start with existing config values
+        config_data = {
+            "provider": "openai",
+            "model_name": kwargs.get("model_name", os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo")),
+            "api_key": kwargs.get("api_key", os.getenv("OPENAI_API_KEY")),
+            "api_base": kwargs.get("api_base", os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1")),
+            "max_output_tokens": kwargs.get("max_output_tokens", int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))),
+            "additional_params": kwargs.get("additional_params", {})
+        }
+        
+        # Handle larger context windows for newer models
+        model_name = config_data["model_name"].lower()
+        if "gpt-4" in model_name:
+            if "o" in model_name:  # GPT-4o models
+                default_context_tokens = 128000
+            else:  # Regular GPT-4 models
+                default_context_tokens = 8192
+        else:
+            default_context_tokens = 4096
             
-            # If updating provider or model, ensure server is restarted
-            # Note: server_manager handles stopping/starting based on model_name
-            # No need for explicit _local_server attribute here.
+        config_data["max_context_tokens"] = kwargs.get(
+            "max_context_tokens",
+            int(os.getenv("OPENAI_MAX_CONTEXT_TOKENS", str(default_context_tokens)))
+        )
+        
+        # Update temperature if specified in environment
+        if os.getenv("OPENAI_TEMPERATURE") and "temperature" not in config_data["additional_params"]:
+            config_data["additional_params"]["temperature"] = float(os.getenv("OPENAI_TEMPERATURE"))
+            
+        # Create new LLMConfig with these values
+        self.config = LLMConfig(**config_data)
+    
+    def _set_local_defaults(self, kwargs):
+        """Set local LLM-specific default configuration values."""
+        config_data = {
+            "provider": "local",
+            "model_name": kwargs.get("model_name", os.getenv("LOCAL_LLM_MODEL", "llama2-13b")),
+            "api_key": kwargs.get("api_key", os.getenv("LOCAL_LLM_API_KEY")),
+            "api_base": kwargs.get("api_base", os.getenv("LOCAL_LLM_URL", "http://localhost:8000/v1")),
+            "max_output_tokens": kwargs.get("max_output_tokens", int(os.getenv("LOCAL_LLM_MAX_OUTPUT_TOKENS", "2000"))),
+            "max_context_tokens": kwargs.get("max_context_tokens", int(os.getenv("LOCAL_LLM_MAX_CONTEXT_TOKENS", "8192"))),
+            "additional_params": kwargs.get("additional_params", {})
+        }
+        
+        # Additional params from env, if not overridden in kwargs
+        additional_params = config_data["additional_params"]
+        if os.getenv("LOCAL_LLM_TEMPERATURE") and "temperature" not in additional_params:
+            additional_params["temperature"] = float(os.getenv("LOCAL_LLM_TEMPERATURE"))
+        if os.getenv("LOCAL_LLM_N_CTX") and "n_ctx" not in additional_params:
+            additional_params["n_ctx"] = int(os.getenv("LOCAL_LLM_N_CTX"))
+        if os.getenv("LOCAL_LLM_N_THREADS") and "n_threads" not in additional_params:
+            additional_params["n_threads"] = int(os.getenv("LOCAL_LLM_N_THREADS"))
+            
+        # Create new LLMConfig with these values
+        self.config = LLMConfig(**config_data)
+    
+    def _set_ollama_defaults(self, kwargs):
+        """Set Ollama-specific default configuration values."""
+        # Build the API base URL from host and port if not provided
+        api_base = kwargs.get("api_base")
+        if not api_base:
+            host = os.getenv("OLLAMA_HOST", "localhost")
+            port = os.getenv("OLLAMA_PORT", "11434")
+            api_base = f"http://{host}:{port}"
+            
+        config_data = {
+            "provider": "ollama",
+            "model_name": kwargs.get("model_name", os.getenv("OLLAMA_MODEL", "llama3.1:latest")),
+            "api_key": kwargs.get("api_key", None),  # Ollama typically doesn't need an API key
+            "api_base": api_base,
+            "max_output_tokens": kwargs.get("max_output_tokens", int(os.getenv("OLLAMA_MAX_OUTPUT_TOKENS", "2000"))),
+            "max_context_tokens": kwargs.get("max_context_tokens", int(os.getenv("OLLAMA_MAX_CONTEXT_TOKENS", "16384"))),
+            "additional_params": kwargs.get("additional_params", {})
+        }
+        
+        # Additional params from env, if not overridden in kwargs
+        additional_params = config_data["additional_params"]
+        if os.getenv("OLLAMA_TEMPERATURE") and "temperature" not in additional_params:
+            additional_params["temperature"] = float(os.getenv("OLLAMA_TEMPERATURE"))
+        if os.getenv("OLLAMA_TOP_K") and "top_k" not in additional_params:
+            additional_params["top_k"] = int(os.getenv("OLLAMA_TOP_K"))
+        if os.getenv("OLLAMA_TOP_P") and "top_p" not in additional_params:
+            additional_params["top_p"] = float(os.getenv("OLLAMA_TOP_P"))
+            
+        # Create new LLMConfig with these values
+        self.config = LLMConfig(**config_data)
     
     def get_llm(self):
         """Get configured LLM instance."""

@@ -1,0 +1,22 @@
+2025-09-11 12:37:12,064 - content_pipeline - INFO - Starting pipeline with original query: 'test topic'
+2025-09-11 12:37:12,064 - research - INFO - Processing query topic: 'test topic'
+2025-09-11 12:37:12,298 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=test%20topic): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-11 12:37:13,319 - primp - INFO - response: https://search.brave.com/search?q=test+topic&source=web&tf=py 200
+2025-09-11 12:37:14,000 - primp - INFO - response: https://www.mojeek.com/search?q=test+topic 200
+2025-09-11 12:37:15,627 - research - INFO - Generating summary for topic: 'test topic'
+2025-09-11 12:37:35,476 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:38:33,796 - content_pipeline - INFO - Research phase completed, maintaining topic: 'test topic'
+2025-09-11 12:38:33,797 - content_pipeline - INFO - Saving research output to: output\researches\test_topic.txt
+2025-09-11 12:38:33,799 - content_pipeline - INFO - Starting planning phase for topic: 'test topic'
+2025-09-11 12:38:46,544 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:40:11,489 - content_pipeline - INFO - Starting writing phase for topic: 'test topic'
+2025-09-11 12:40:18,489 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:42:18,186 - content_pipeline - INFO - Starting enhancement phase for topic: 'test topic'
+2025-09-11 12:42:24,929 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:43:30,269 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:43:47,560 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:44:53,683 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:45:49,812 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:47:10,103 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:48:38,210 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-11 12:49:22,570 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"

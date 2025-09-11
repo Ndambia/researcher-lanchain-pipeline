@@ -1,0 +1,28 @@
+2025-09-11 15:12:21,793 - content_pipeline - INFO - Starting pipeline with original query: 'Planet formation process in our solsr system'
+2025-09-11 15:12:21,794 - research - INFO - Processing query topic: 'Planet formation process in our solsr system'
+2025-09-11 15:12:21,860 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Planet%20formation%20process%20in%20our%20solsr%20system): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-11 15:12:22,112 - primp - INFO - response: https://www.bing.com/search?q=Planet+formation+process+in+our+solsr+system&pq=Planet+formation+process+in+our+solsr+system&cc=wt&filters=ex1%3A%22ez5_19977_20342%22 200
+2025-09-11 15:12:22,643 - primp - INFO - response: https://www.google.com/search?q=Planet+formation+process+in+our+solsr+system&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_lExw7I75xAH5wnhTYNdwXvI_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-11 15:12:23,439 - primp - INFO - response: https://search.yahoo.com/search;_ylt=j475ZLRbr4Op5jPnXFcA9m1Q;_ylu=hWeghK_rZu9GZGexzPtESruvQ8Wl3n4410aseXov7G181Rs?p=Planet+formation+process+in+our+solsr+system&btf=y 200
+2025-09-11 15:12:26,632 - research - INFO - Generating summary for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:12:33,791 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:12:33,815 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Planet formation process in our solsr system'
+2025-09-11 15:12:33,815 - content_pipeline - INFO - Saving research output to: output\researches\planet_formation_process_in_our_solsr_system.txt
+2025-09-11 15:12:33,818 - content_pipeline - INFO - Starting planning phase for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:12:59,471 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:12:59,477 - content_pipeline - INFO - Starting writing phase for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:13:03,938 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:03,952 - content_pipeline - INFO - Starting enhancement phase for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:13:07,152 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:10,279 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:14,407 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:18,323 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:22,843 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:26,888 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:29,779 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:29,788 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:13:36,244 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:36,250 - content_pipeline - INFO - Starting final reflection for topic: 'Planet formation process in our solsr system'
+2025-09-11 15:13:42,494 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-11 15:13:42,498 - content_pipeline - INFO - Validating final topic continuity for: 'Planet formation process in our solsr system'
+2025-09-11 15:13:42,499 - content_pipeline - INFO - Topic continuity maintained. Alignment score: 0.80

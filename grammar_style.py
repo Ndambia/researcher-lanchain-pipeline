@@ -292,14 +292,18 @@ class GrammarStyleModule(Module):
         truncated_input = truncate_text(full_input_text, available_input_tokens)
         
         # Apply grammar and style improvements using the LLM
-        response = llm.invoke(
-            self.prompt.format(
-                input_text=truncated_input,
-                style_template=style_name,
-                max_tokens=max_output_tokens
-            ),
+        prompt_text = self.prompt.format(
+            input_text=truncated_input,
+            style_template=style_name,
             max_tokens=max_output_tokens
         )
+        
+        # For Ollama, don't pass max_tokens parameter
+        if config_manager.config.provider == "ollama":
+            response = llm.invoke(prompt_text)
+        else:
+            response = llm.invoke(prompt_text, max_tokens=max_output_tokens)
+            
         final_text = response.content  # Extract content from AIMessage object
         
         # Analyze final text for style adherence
