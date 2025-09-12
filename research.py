@@ -432,6 +432,6 @@ state this clearly and summarize only what is directly relevant.
             rerun=avg_confidence < 0.7 or any(issue.get("severity") == "high" for issue in topic_drift_issues)
         )
 
-# Register module instance
-from core import registry
-registry.register(ResearchModule())
+# Register module instance with enhanced registry
+from enhanced_core import enhanced_registry
+enhanced_registry.register(ResearchModule())

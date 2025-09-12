@@ -89,17 +89,45 @@ class DocumentSection:
     
     def get_nested_structure(self) -> Dict[str, Any]:
         """Get a nested dictionary representation of the section structure."""
-        result = {
-            "title": self.title,
-            "level": self.level,
-            "required": self.required,
-            "id": self.section_id
-        }
-        
-        if self.subsections:
-            result["subsections"] = [s.get_nested_structure() for s in self.subsections]
-        
-        return result
+        try:
+            # Ensure title is a string
+            title = str(self.title) if self.title else "Untitled Section"
+            
+            result = {
+                "title": title,
+                "level": int(self.level),
+                "required": bool(self.required),
+                "id": str(self.section_id)
+            }
+            
+            # Convert subsections
+            if self.subsections:
+                subsections = []
+                for subsection in self.subsections:
+                    try:
+                        subsection_dict = subsection.get_nested_structure()
+                        subsections.append(subsection_dict)
+                    except Exception as e:
+                        logging.error(f"Error converting subsection to dict: {str(e)}")
+                        # Add minimal subsection dict if conversion fails
+                        subsections.append({
+                            "title": "Untitled Subsection",
+                            "level": self.level + 1,
+                            "required": False
+                        })
+                result["subsections"] = subsections
+            
+            return result
+            
+        except Exception as e:
+            logging.error(f"Error in get_nested_structure: {str(e)}")
+            # Return minimal valid structure
+            return {
+                "title": "Untitled Section",
+                "level": 1,
+                "required": False,
+                "id": str(uuid.uuid4())
+            }
 
 
 @dataclass
@@ -134,9 +162,29 @@ class DocumentStructure:
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert document structure to a dictionary representation."""
+        # Ensure title is a string
+        title = str(self.title) if self.title else "Untitled Document"
+        
+        # Convert sections to list of dicts
+        sections = []
+        for section in self.sections:
+            try:
+                section_dict = section.get_nested_structure()
+                # Ensure section title is a string
+                section_dict["title"] = str(section_dict["title"])
+                sections.append(section_dict)
+            except Exception as e:
+                logging.error(f"Error converting section to dict: {str(e)}")
+                # Add minimal section dict if conversion fails
+                sections.append({
+                    "title": "Untitled Section",
+                    "level": 1,
+                    "required": False
+                })
+        
         return {
-            "title": self.title,
-            "sections": [section.get_nested_structure() for section in self.sections],
+            "title": title,
+            "sections": sections,
             "research_questions": self.research_questions,
             "metadata": self.metadata
         }

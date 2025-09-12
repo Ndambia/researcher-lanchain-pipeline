@@ -1,10 +1,11 @@
 import os
 from datetime import datetime
-from core import (
-    registry, ResearchOutput, PlanningOutput, WritingOutput,
+from enhanced_core import (
+    enhanced_registry, ResearchOutput, PlanningOutput, WritingOutput,
     EnhancementOutput, StyleOutput, ReflectionOutput,
     ensure_directory, sanitize_filename
 )
+from enhanced_document_structure_system import enhanced_integrate_with_pipeline
 import logging
 from config import config_manager
 from llm_server import server_manager
@@ -187,14 +188,52 @@ def main():
     print(f"Token budgets adjusted for {num_pages} pages: {module_budgets}")
 
     try:
-        # Initialize modules
-        research_module = registry.get_module("research")
-        planning_module = registry.get_module("planning")
-        writing_module = registry.get_module("writing")
-        enhancement_module = registry.get_module("enhancement")
-        grammar_style_module = registry.get_module("grammar_style")
-        reflection_module = registry.get_module("reflection")
-        evaluation_module = registry.get_module("evaluation")
+        # Initialize modules from enhanced registry
+        research_module = enhanced_registry.get_module("research")
+        planning_module = enhanced_registry.get_module("planning")
+        writing_module = enhanced_registry.get_module("writing")
+        enhancement_module = enhanced_registry.get_module("enhancement")
+        grammar_style_module = enhanced_registry.get_module("grammar_style")
+        reflection_module = enhanced_registry.get_module("reflection")
+        evaluation_module = enhanced_registry.get_module("evaluation")
+
+        # Create pipeline for document structure integration
+        class Pipeline:
+            def __init__(self):
+                self.callbacks = {}
+                self.context = enhanced_registry.context_manager
+                logger.info("Pipeline initialized with enhanced registry context")
+                
+            def add_callback(self, phase: str, callback) -> None:
+                """Register a callback for a specific pipeline phase."""
+                if phase not in self.callbacks:
+                    self.callbacks[phase] = []
+                self.callbacks[phase].append(callback)
+                logger.info(f"Callback registered for phase: {phase}")
+                
+            def trigger_callbacks(self, phase: str, progress: float, data: dict) -> None:
+                """Trigger all callbacks registered for a specific phase."""
+                if phase in self.callbacks:
+                    logger.info(f"Triggering {len(self.callbacks[phase])} callbacks for phase: {phase}")
+                    for callback in self.callbacks[phase]:
+                        try:
+                            callback(phase, progress, data)
+                        except Exception as e:
+                            logger.error(f"Error in {phase} callback: {str(e)}")
+                            
+            def get_context(self) -> dict:
+                """Get the current pipeline context."""
+                return self.context.context
+
+        pipeline = Pipeline()
+        
+        # Load document structure configuration
+        doc_config = config_manager.config.get("document_structure", {})
+        if not doc_config.get("enabled", True):
+            logger.warning("Document structure features are disabled in configuration")
+        else:
+            logger.info("Initializing enhanced document structure integration")
+            enhanced_integrate_with_pipeline(pipeline, enhanced_registry.context_manager)
         
         # Initialize connections between modules (for evaluation framework)
         try:
@@ -213,11 +252,21 @@ def main():
         # Log the original query
         logger.info(f"Starting pipeline with original query: '{args.query}'")
         
-        research_output: ResearchOutput = research_module.process(
-            args.query,
-            num_pages=num_pages,
-            max_output_tokens=module_budgets["research"]
-        )
+        # Initialize research phase with pipeline integration
+        try:
+            research_output: ResearchOutput = research_module.process(
+                args.query,
+                num_pages=num_pages,
+                max_output_tokens=module_budgets["research"]
+            )
+            pipeline.trigger_callbacks("research", 1.0, {
+                "phase": "research",
+                "output": research_output,
+                "query": args.query
+            })
+        except Exception as e:
+            logger.error(f"Research phase failed: {str(e)}")
+            raise
         
         # Verify the original query was stored
         if not hasattr(research_output, 'original_query') or not research_output.original_query:
@@ -252,7 +301,25 @@ def main():
         # --- Planning Phase ---
         print("\n--- Planning Phase ---")
         logger.info(f"Starting planning phase for topic: '{research_output.original_query}'")
-        planning_output: PlanningOutput = planning_module.process(research_output, max_output_tokens=module_budgets["planning"])
+        # Execute planning phase with pipeline integration
+        try:
+            pipeline.trigger_callbacks("planning", 0.1, {
+                "phase": "planning",
+                "input": research_output
+            })
+            
+            planning_output: PlanningOutput = planning_module.process(
+                research_output,
+                max_output_tokens=module_budgets["planning"]
+            )
+            
+            pipeline.trigger_callbacks("planning", 0.9, {
+                "phase": "planning",
+                "output": planning_output
+            })
+        except Exception as e:
+            logger.error(f"Planning phase failed: {str(e)}")
+            raise
         print("Outline Sections:", [s.title for s in planning_output.outline])
         # Evaluate planning output
         print("\n--- Planning Evaluation ---")
@@ -275,7 +342,25 @@ def main():
         # --- Writing Phase ---
         print("\n--- Writing Phase ---")
         logger.info(f"Starting writing phase for topic: '{planning_output.original_query}'")
-        writing_output: WritingOutput = writing_module.process(planning_output, max_output_tokens=module_budgets["writing"])
+        # Execute writing phase with pipeline integration
+        try:
+            pipeline.trigger_callbacks("writing", 0.1, {
+                "phase": "writing",
+                "input": planning_output
+            })
+            
+            writing_output: WritingOutput = writing_module.process(
+                planning_output,
+                max_output_tokens=module_budgets["writing"]
+            )
+            
+            pipeline.trigger_callbacks("writing", 0.9, {
+                "phase": "writing",
+                "output": writing_output
+            })
+        except Exception as e:
+            logger.error(f"Writing phase failed: {str(e)}")
+            raise
         print("Draft Text (first 500 chars):\n", writing_output.draft_text[:500] + "...")
         # Evaluate writing output
         print("\n--- Writing Evaluation ---")
@@ -297,7 +382,38 @@ def main():
         # --- Enhancement Phase ---
         print("\n--- Enhancement Phase ---")
         logger.info(f"Starting enhancement phase for topic: '{writing_output.original_query}'")
-        enhancement_output: EnhancementOutput = enhancement_module.process(writing_output, max_output_tokens=module_budgets["enhancement"])
+        
+        # Trigger pre-enhancement callbacks
+        pipeline_mock.trigger_callbacks("enhancement", 0.1, {
+            "current_module": "enhancement",
+            "current_section": ""
+        })
+        
+        # Execute enhancement phase with pipeline integration
+        try:
+            pipeline.trigger_callbacks("enhancement", 0.1, {
+                "phase": "enhancement",
+                "input": writing_output
+            })
+            
+            enhancement_output: EnhancementOutput = enhancement_module.process(
+                writing_output,
+                max_output_tokens=module_budgets["enhancement"]
+            )
+            
+            pipeline.trigger_callbacks("enhancement", 0.9, {
+                "phase": "enhancement",
+                "output": enhancement_output
+            })
+        except Exception as e:
+            logger.error(f"Enhancement phase failed: {str(e)}")
+            raise
+        
+        # Trigger post-enhancement callbacks for document structure
+        pipeline_mock.trigger_callbacks("enhancement", 0.7, {
+            "current_module": "enhancement",
+            "current_section": ""
+        })
         print("Improved Text (first 500 chars):\n", enhancement_output.improved_text[:500] + "...")
         # Evaluate enhancement output
         print("\n--- Enhancement Evaluation ---")

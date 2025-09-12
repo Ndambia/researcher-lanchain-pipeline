@@ -21,7 +21,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 # Import core components
-from core import Module, registry, ReflectionOutput
+from core import Module, ReflectionOutput
+from enhanced_core import enhanced_registry
 from config import config_manager
 
 # -----------------------------------------------------------------------------
@@ -1737,8 +1738,23 @@ class EvaluationFramework:
         Args:
             config (dict, optional): Configuration options for the framework
         """
-        # Load default configuration if none provided
-        self.config = config or self._get_default_config()
+        # Get default configuration
+        default_config = self._get_default_config()
+        
+        # Merge provided config with defaults if config is provided
+        if config:
+            for key in default_config:
+                if key in config:
+                    default_config[key].update(config[key])
+                    
+        self.config = default_config
+        
+        # Get document structure config from LLMConfig
+        from config import config_manager
+        if hasattr(config_manager.config, "document_structure"):
+            self.doc_structure = config_manager.config.document_structure
+        else:
+            self.doc_structure = None
         
         # Initialize evaluator components
         self.quality_evaluator = ContentQualityEvaluator(self.config.get("quality", {}))
@@ -1758,13 +1774,20 @@ class EvaluationFramework:
         Returns:
             dict: Default configuration
         """
+        # Get document structure config from LLMConfig if available
+        from config import config_manager
+        doc_structure = None
+        if hasattr(config_manager.config, "document_structure"):
+            doc_structure = config_manager.config.document_structure
+
         return {
             "quality": {
                 "content_depth_weight": 0.3,
                 "coherence_weight": 0.3,
                 "clarity_weight": 0.2,
                 "relevance_weight": 0.2,
-                "minimum_threshold": 0.7
+                "minimum_threshold": 0.7,
+                "document_structure": doc_structure
             },
             "citation": {
                 "validate_sources": True,
@@ -2294,5 +2317,5 @@ class EvaluationModule(Module):
             rerun=rerun
         )
 
-# Register the module with the registry
-registry.register(EvaluationModule())
+# Register the module with enhanced registry
+enhanced_registry.register(EvaluationModule())

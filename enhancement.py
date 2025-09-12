@@ -366,6 +366,6 @@ class EnhancementModule(Module):
             rerun=total_changes < 3
         )
 
-# Register module instance
-from core import registry
-registry.register(EnhancementModule())
+# Register module instance with enhanced registry
+from enhanced_core import enhanced_registry
+enhanced_registry.register(EnhancementModule())

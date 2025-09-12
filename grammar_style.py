@@ -428,6 +428,6 @@ class GrammarStyleModule(Module):
             rerun=style_score < 6
         )
 
-# Register module instance
-from core import registry
-registry.register(GrammarStyleModule())
+# Register module instance with enhanced registry
+from enhanced_core import enhanced_registry
+enhanced_registry.register(GrammarStyleModule())

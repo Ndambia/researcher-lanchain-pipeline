@@ -1,0 +1,19 @@
+2025-09-12 15:45:18,102 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:45:18,102 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:45:18,103 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-12 15:45:18,104 - document_structure - INFO - Generating enhanced table of contents
+2025-09-12 15:45:18,105 - document_structure - INFO - Table of contents generated successfully
+2025-09-12 15:45:18,105 - document_structure - INFO - Structure validation complete. Valid: False, Issues found: 2
+2025-09-12 15:45:18,109 - document_structure - INFO - Validating required sections
+2025-09-12 15:45:18,109 - document_structure - ERROR - Failed to validate required sections: Required sections list cannot be empty
+2025-09-12 15:45:18,636 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:45:18,636 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:45:18,636 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-12 15:45:18,640 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:45:18,641 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:45:18,641 - document_structure - ERROR - Failed to validate structure: Document content cannot be empty
+2025-09-12 15:45:18,641 - document_structure - ERROR - Failed to optimize structure: Document content cannot be empty
+2025-09-12 15:45:18,641 - document_structure - INFO - Structure validation complete. Valid: False, Issues found: 4
+2025-09-12 15:45:18,645 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:45:18,646 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:45:18,646 - document_structure - INFO - Initializing document structure service with context manager

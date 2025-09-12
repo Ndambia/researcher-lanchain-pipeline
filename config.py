@@ -22,6 +22,32 @@ except ImportError:
 load_dotenv()
 
 @dataclass
+class DocumentStructureConfig:
+    """Configuration for document structure features."""
+    enabled: bool = True
+    template: str = "comprehensive_report"
+    features: Dict[str, Any] = field(default_factory=lambda: {
+        "title_page": True,
+        "executive_summary": True,
+        "enhanced_toc": True,
+        "section_numbering": "hierarchical",
+        "validation": True
+    })
+    required_sections: List[str] = field(default_factory=lambda: [
+        "Introduction",
+        "Literature Review",
+        "Methodology",
+        "Results",
+        "Discussion",
+        "Conclusion"
+    ])
+    formatting: Dict[str, Any] = field(default_factory=lambda: {
+        "heading_style": "markdown",
+        "toc_depth": 3,
+        "page_numbers": True
+    })
+
+@dataclass
 class LLMConfig:
     """Configuration for LLM backends."""
     provider: str  # 'openai', 'local', 'ollama', etc.
@@ -31,6 +57,7 @@ class LLMConfig:
     max_output_tokens: int = 2000  # Max tokens for LLM output
     max_context_tokens: int = 4096 # Total context window (input + output)
     additional_params: Dict[str, Any] = field(default_factory=dict)
+    document_structure: DocumentStructureConfig = field(default_factory=DocumentStructureConfig)
     
     def validate(self) -> bool:
         """Validate the configuration based on provider type."""
@@ -153,6 +180,12 @@ class ConfigManager:
         else:
             raise ValueError(f"Unsupported LLM provider: {provider}")
         
+        # Handle document structure configuration
+        doc_structure_data = config_data.pop("document_structure", {})
+        if doc_structure_data:
+            doc_structure_config = DocumentStructureConfig(**doc_structure_data)
+            config_data["document_structure"] = doc_structure_config
+            
         self.config = LLMConfig(**config_data)
         
         # Validate the configuration
@@ -168,7 +201,14 @@ class ConfigManager:
                 "api_base": self.config.api_base,
                 "max_output_tokens": self.config.max_output_tokens,
                 "max_context_tokens": self.config.max_context_tokens,
-                "additional_params": self.config.additional_params
+                "additional_params": self.config.additional_params,
+                "document_structure": {
+                    "enabled": self.config.document_structure.enabled,
+                    "template": self.config.document_structure.template,
+                    "features": self.config.document_structure.features,
+                    "required_sections": self.config.document_structure.required_sections,
+                    "formatting": self.config.document_structure.formatting
+                }
             }
             
             with open(self.config_path, 'w') as f:

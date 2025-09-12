@@ -1,0 +1,44 @@
+
+================================================================================
+TEST RESULTS: 2/6 passed (33.3%)
+================================================================================
+
+FAILURES:
+1. Section Formatting Validation: Section formatting validation failed
+2. Executive Summary Validation: Executive summary validation failed
+3. Required Sections Validation: Missing required sections: ['Introduction', 'Methodology', 'Results', 'Discussion', 'Conclusion', 'References']
+4. Overall Document Structure Validation: Overall document structure validation failed
+
+
+Detailed Validation Results:
+================================================================================
+
+Title Page Details:
+- has_title: True
+- has_authors: True
+- has_date: True
+- has_institution: True
+
+Table of Contents Details:
+- has_toc_header: True
+- has_hierarchy: True
+- has_page_numbers: True
+- has_links: True
+
+Section Formatting Details:
+- has_numbered_headings: True
+- has_hierarchical_numbering: False
+- has_valid_hierarchy: True
+
+Executive Summary Details:
+- has_summary_header: False
+- has_purpose: False
+- has_methods: False
+- has_findings: False
+- has_conclusions: False
+- has_proper_position: True
+
+Required Sections Details:
+- Required: Introduction, Methodology, Results, Discussion, Conclusion, References
+- Found: 
+- Missing: Introduction, Methodology, Results, Discussion, Conclusion, References

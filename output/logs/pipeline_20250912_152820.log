@@ -1,0 +1,38 @@
+2025-09-12 15:28:30,436 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-12 15:28:30,437 - content_pipeline - INFO - Starting pipeline with original query: 'Renewable energy sources and sustainability'
+2025-09-12 15:28:30,437 - research - INFO - Processing query topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:28:30,480 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Renewable%20energy%20sources%20and%20sustainability): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-12 15:28:31,629 - primp - INFO - response: https://search.brave.com/search?q=Renewable+energy+sources+and+sustainability&source=web&tf=py 200
+2025-09-12 15:28:32,330 - primp - INFO - response: https://search.yahoo.com/search;_ylt=AAB4fJIDikKVgLvw9epL3NnA;_ylu=59kEs4OdfIiItdZ9m0KD4DA3NOWzg3L0yK7mwz900_bkaE0?p=Renewable+energy+sources+and+sustainability&btf=y 200
+2025-09-12 15:28:32,411 - primp - INFO - response: https://yandex.com/search/site/?text=Renewable+energy+sources+and+sustainability&web=1&searchid=5060841 200
+2025-09-12 15:28:33,015 - primp - INFO - response: https://www.mojeek.com/search?q=Renewable+energy+sources+and+sustainability 200
+2025-09-12 15:28:35,334 - research - INFO - Generating summary for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:28:52,916 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:28:52,935 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:28:52,936 - content_pipeline - INFO - Saving research output to: output\researches\renewable_energy_sources_and_sustainability.txt
+2025-09-12 15:28:52,939 - content_pipeline - INFO - Starting planning phase for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:29:06,654 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:06,665 - content_pipeline - INFO - Starting writing phase for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:29:21,791 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:21,799 - content_pipeline - INFO - Starting enhancement phase for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:29:30,754 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:33,925 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:37,422 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:41,213 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:56,234 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:29:58,017 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:01,402 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:05,409 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:12,389 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:15,424 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:21,083 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:24,429 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:27,957 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:30,408 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:34,030 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:34,046 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:30:54,552 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:30:54,566 - content_pipeline - INFO - Starting final evaluation for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:30:54,571 - content_pipeline - INFO - Starting final reflection for topic: 'Renewable energy sources and sustainability'
+2025-09-12 15:31:05,603 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 15:31:05,610 - content_pipeline - INFO - Topic continuity maintained. Score: 0.90

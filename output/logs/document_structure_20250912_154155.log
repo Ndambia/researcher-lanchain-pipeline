@@ -1,0 +1,14 @@
+2025-09-12 15:41:58,892 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:41:58,893 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:41:58,893 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-12 15:41:59,436 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:41:59,436 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:41:59,437 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-12 15:41:59,440 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:41:59,441 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:41:59,441 - document_structure - ERROR - Failed to validate structure: Document content cannot be empty
+2025-09-12 15:41:59,441 - document_structure - ERROR - Failed to optimize structure: Document content cannot be empty
+2025-09-12 15:41:59,441 - document_structure - INFO - Structure validation complete. Valid: False, Issues found: 4
+2025-09-12 15:41:59,444 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-12 15:41:59,444 - document_structure - INFO - Initializing document structure components
+2025-09-12 15:41:59,445 - document_structure - INFO - Initializing document structure service with context manager

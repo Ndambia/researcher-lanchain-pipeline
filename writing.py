@@ -452,6 +452,6 @@ class WritingModule(Module):
             rerun=total_claims < 5
         )
 
-# Register module instance
-from core import registry
-registry.register(WritingModule())
+# Register module instance with enhanced registry
+from enhanced_core import enhanced_registry
+enhanced_registry.register(WritingModule())

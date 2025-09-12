@@ -1,159 +1,168 @@
-# LangChain Research Pipeline - How to Run
+# Running the Enhanced Document Pipeline
 
-This document explains how to run the LangChain research pipeline with different LLM providers and search options.
+## Configuration Requirements
 
-## Prerequisites
+### 1. Environment Variables
+The system supports multiple LLM providers. Set up the required environment variables based on your chosen provider:
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Configure your environment variables in the `.env` file
-
-## Environment Configuration
-
-The system supports multiple LLM providers and search options. These are configured in the `.env` file:
-
-### LLM Providers
-
-1. **OpenAI** (Default)
-   ```
-   OPENAI_API_KEY=your-api-key
-   OPENAI_MODEL_NAME=gpt-4o-2024-05-13
-   OPENAI_API_BASE=https://api.openai.com/v1
-   ```
-
-2. **Local LLM Server** 
-   ```
-   LOCAL_LLM_URL=http://localhost:8000/v1
-   LOCAL_LLM_MODEL=llama2-13b
-   LOCAL_LLM_API_KEY=optional-api-key
-   ```
-
-3. **Ollama**
-   ```
-   OLLAMA_HOST=localhost
-   OLLAMA_PORT=11434
-   OLLAMA_MODEL=llama3.1:latest
-   ```
-
-### Search Providers
-
-The system prioritizes free search options by default:
-
-1. **DuckDuckGo** (Free, no API key required)
-   ```
-   DEFAULT_SEARCH_PROVIDER=duckduckgo
-   ```
-
-2. **Tavily** (Free tier with API key)
-   ```
-   TAVILY_API_KEY=your-tavily-api-key
-   DEFAULT_SEARCH_PROVIDER=tavily
-   ```
-
-3. Other paid options: serper, serpapi, google (requires API keys)
-
-## Running the Application
-
-### Basic Usage
-
-Run the application with a research query:
-
-```bash
-python run.py --query "Benefits of renewable energy"
+#### OpenAI Configuration
+```env
+OPENAI_API_KEY=your_api_key
+OPENAI_MODEL_NAME=gpt-3.5-turbo  # or other models like gpt-4
+OPENAI_API_BASE=https://api.openai.com/v1
+OPENAI_MAX_OUTPUT_TOKENS=2000  # optional
+OPENAI_MAX_CONTEXT_TOKENS=4096  # optional
+OPENAI_TEMPERATURE=0.7  # optional
 ```
 
-### Specify Output Length
-
-Control the length of the generated content:
-
-```bash
-python run.py --query "Benefits of renewable energy" --pages 3
+#### Local LLM Configuration (if using local models)
+```env
+LOCAL_LLM_MODEL=llama2-13b
+LOCAL_LLM_URL=http://localhost:8000/v1
+LOCAL_LLM_MAX_OUTPUT_TOKENS=2000  # optional
+LOCAL_LLM_MAX_CONTEXT_TOKENS=8192  # optional
+LOCAL_LLM_TEMPERATURE=0.7  # optional
 ```
 
-### Select LLM Provider
-
-You can specify which LLM provider to use:
-
-```bash
-python run.py --set-llm-provider openai
-python run.py --set-llm-provider local
-python run.py --set-llm-provider ollama
+#### Ollama Configuration (if using Ollama)
+```env
+OLLAMA_MODEL=llama3.1:latest
+OLLAMA_HOST=localhost
+OLLAMA_PORT=11434
+OLLAMA_MAX_OUTPUT_TOKENS=2000  # optional
+OLLAMA_MAX_CONTEXT_TOKENS=16384  # optional
+OLLAMA_TEMPERATURE=0.7  # optional
 ```
 
-### Select Specific Model
+### 2. Search Provider Configuration (Optional)
+The system supports multiple search providers, with DuckDuckGo as the default (no API key required):
 
-For OpenAI:
-```bash
-python run.py --set-openai-model gpt-4o-2024-05-13
+```env
+DEFAULT_SEARCH_PROVIDER=duckduckgo  # Options: duckduckgo, tavily, serper, serpapi, google
+TAVILY_API_KEY=your_key  # If using Tavily
+SERPER_API_KEY=your_key  # If using Serper
+SERPAPI_API_KEY=your_key  # If using SerpAPI
+GOOGLE_API_KEY=your_key  # If using Google
+GOOGLE_CSE_ID=your_cse_id  # If using Google
 ```
 
-For Ollama:
+### 3. Dependencies
+Install required packages:
 ```bash
-python run.py --set-ollama-model llama3.1:latest
+pip install -r requirements.txt
 ```
 
-## Testing Different Components
+## Command Line Arguments
 
-### Test LLM Integration
+The script supports the following command-line arguments:
 
-Test OpenAI integration:
 ```bash
-python test_llm_integration.py openai gpt-4o-2024-05-13
+python run.py [arguments]
 ```
 
-Test Ollama integration:
+Arguments:
+- `--query`: Research query for content generation (default: "Impact of artificial intelligence on healthcare")
+- `--pages`: Desired output length in pages
+- `--style`: Style template to apply (choices: academic, business, technical; default: academic)
+- `--output`: Path to save the final output content (default: output.md)
+
+LLM Configuration Arguments:
+- `--list-openai-models`: List available OpenAI models and exit
+- `--set-openai-model`: Set a specific OpenAI model (e.g., gpt-4o-mini)
+- `--set-llm-provider`: Set the LLM provider (choices: openai, local, ollama)
+- `--set-ollama-model`: Set a specific Ollama model (e.g., llama3.1:latest)
+
+## Expected Output
+
+The pipeline generates several outputs in the `output` directory:
+
+1. Research Output:
+   - Location: `output/researches/`
+   - Contains: Research summaries and source information
+
+2. Final Report:
+   - Location: `output/Final Report/`
+   - Contains: Final generated document with applied style and formatting
+
+3. Evaluation Results:
+   - Location: `output/`
+   - Format: JSON file containing quality scores and improvement suggestions
+
+4. Logs:
+   - Location: `output/logs/`
+   - Contains: Detailed pipeline execution logs
+
+## Example Usage
+
+1. Basic usage with default settings:
 ```bash
-python test_llm_integration.py ollama llama3.1:latest
+python run.py --query "Impact of artificial intelligence on healthcare" --pages 5
 ```
 
-Test with current configuration:
+2. Specify output style and location:
 ```bash
-python test_llm_integration.py
+python run.py --query "Renewable energy sources" --pages 3 --style technical --output custom_output.md
 ```
 
-### Test Search Functionality
-
-Test DuckDuckGo search:
+3. Use a specific OpenAI model:
 ```bash
-python test_search.py duckduckgo
+python run.py --set-openai-model gpt-4 --query "Climate change effects" --pages 4
 ```
 
-Test Tavily search:
+4. Use Ollama as the LLM provider:
 ```bash
-python test_search.py tavily
+python run.py --set-llm-provider ollama --set-ollama-model llama3.1:latest --query "Space exploration" --pages 3
 ```
 
-Test research module integration with search:
+## Example Run Results
+
+Here's an example of running the pipeline with a query about renewable energy:
+
 ```bash
-python test_search.py research
+python run.py --query "Renewable energy sources and sustainability" --pages 3 --style academic
 ```
 
-Test all search options:
-```bash
-python test_search.py all
-```
+The pipeline executes through several phases:
 
-## Troubleshooting
+1. Research Phase:
+   - Gathers and analyzes information from multiple sources
+   - Generates research summaries and source documentation
+   - Output saved to: `output/researches/renewable_energy_sources_and_sustainability.txt`
 
-### OpenAI Issues
-- Make sure your API key is valid and not expired
-- Check your model has access to the specified model
-- Verify your account has sufficient credits
+2. Planning Phase:
+   - Creates structured outline
+   - Quality Score: 0.88
+   - Strong in structural organization (1.00)
 
-### Local LLM Issues
-- Ensure the model file exists at the specified path
-- Check that the server is running on the correct port
-- Verify you have sufficient RAM for the model
+3. Writing Phase:
+   - Generates initial draft
+   - Quality Score: 0.89
+   - Strong in structural organization (1.00)
 
-### Ollama Issues
-- Make sure Ollama is installed and running
-- Verify the model is available (`ollama list`)
-- Check the port configuration (default is 11434)
+4. Enhancement Phase:
+   - Improves content quality
+   - Quality Score: 0.90
+   - Enhances readability and coherence
 
-### Search Issues
-- For free options, no configuration is needed (DuckDuckGo)
-- For Tavily, make sure you have a valid API key
-- If all search providers fail, the system will fall back to DuckDuckGo
+5. Grammar and Style Phase:
+   - Applies academic style formatting
+   - Makes 41 grammar fixes
+   - Maintains consistent paragraph structure
+
+Final Output Quality Metrics:
+- Overall Score: 0.90
+- Dimension Scores:
+  * Quality: 0.76
+  * Citations: 0.90
+  * Structure: 1.00
+  * Consistency: 1.00
+  * Readability: 1.00
+  * Factual Integrity: 0.73
+
+The pipeline generates:
+
+1. A comprehensive research document in `output/Final Report/renewable_energy_sources_and_sustainability.md`
+2. Detailed evaluation results in `output/renewable_energy_sources_and_sustainability_evaluation.json`
+3. Complete execution logs in `output/logs/pipeline_[timestamp].log`
+
+The final document maintains high topic continuity (score: 0.90) and demonstrates strong academic structure and formatting. The evaluation system suggests some improvements, primarily in factual verification and citation density.
