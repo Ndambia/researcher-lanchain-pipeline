@@ -17,6 +17,7 @@ import writing
 import enhancement
 import grammar_style
 import reflection
+import evaluation_framework
 
 # Create output directories
 OUTPUT_DIR = "output"
@@ -169,6 +170,7 @@ def main():
         "writing": 4000,    # Base for generating long-form text
         "enhancement": 2000, # Base for refining a draft
         "grammar_style": 2000, # Base for grammar and style enforcement
+        "evaluation": 1500, # Base for quality evaluation
         "reflection": 500   # Base for concise feedback
     }
     
@@ -192,6 +194,19 @@ def main():
         enhancement_module = registry.get_module("enhancement")
         grammar_style_module = registry.get_module("grammar_style")
         reflection_module = registry.get_module("reflection")
+        evaluation_module = registry.get_module("evaluation")
+        
+        # Initialize connections between modules (for evaluation framework)
+        try:
+            # Create connections between modules if they support the required interfaces
+            if hasattr(evaluation_module, "framework"):
+                if hasattr(grammar_style_module, "get_interface"):
+                    evaluation_module.framework.connect_component("paragraph_grammar", grammar_style_module.get_interface())
+                if hasattr(research_module, "get_citation_interface"):
+                    evaluation_module.framework.connect_component("citation", research_module.get_citation_interface())
+            logger.info("Evaluation framework connections established")
+        except Exception as e:
+            logger.warning(f"Failed to establish some evaluation framework connections: {e}")
 
         # --- Research Phase ---
         print("\n--- Research Phase ---")
@@ -239,24 +254,67 @@ def main():
         logger.info(f"Starting planning phase for topic: '{research_output.original_query}'")
         planning_output: PlanningOutput = planning_module.process(research_output, max_output_tokens=module_budgets["planning"])
         print("Outline Sections:", [s.title for s in planning_output.outline])
+        # Evaluate planning output
+        print("\n--- Planning Evaluation ---")
+        planning_evaluation = evaluation_module.process(
+            planning_output,
+            max_output_tokens=module_budgets["evaluation"],
+            context={"phase": "planning", "num_pages": num_pages}
+        )
+        print(f"Planning Quality Score: {planning_evaluation['overall_score']:.2f}")
+        print(f"Planning Evaluation Summary: {planning_evaluation['evaluation_summary']}")
+        
+        # Reflect on planning
         planning_reflection: ReflectionOutput = planning_module.reflect(planning_output)
         print("Planning Reflection:", planning_reflection.suggested_actions)
+        
+        # Incorporate evaluation suggestions into reflection
+        if planning_evaluation['improvement_suggestions'] and len(planning_evaluation['improvement_suggestions']) > 0:
+            print("Planning Improvement Suggestions:", planning_evaluation['improvement_suggestions'][0]['suggestion'])
 
         # --- Writing Phase ---
         print("\n--- Writing Phase ---")
         logger.info(f"Starting writing phase for topic: '{planning_output.original_query}'")
         writing_output: WritingOutput = writing_module.process(planning_output, max_output_tokens=module_budgets["writing"])
         print("Draft Text (first 500 chars):\n", writing_output.draft_text[:500] + "...")
+        # Evaluate writing output
+        print("\n--- Writing Evaluation ---")
+        writing_evaluation = evaluation_module.process(
+            writing_output,
+            max_output_tokens=module_budgets["evaluation"],
+            context={"phase": "writing", "num_pages": num_pages}
+        )
+        print(f"Writing Quality Score: {writing_evaluation['overall_score']:.2f}")
+        print(f"Writing Evaluation Summary: {writing_evaluation['evaluation_summary']}")
+        
         writing_reflection: ReflectionOutput = writing_module.reflect(writing_output)
         print("Writing Reflection:", writing_reflection.suggested_actions)
+        
+        # Incorporate evaluation suggestions into reflection
+        if writing_evaluation['improvement_suggestions'] and len(writing_evaluation['improvement_suggestions']) > 0:
+            print("Writing Improvement Suggestions:", writing_evaluation['improvement_suggestions'][0]['suggestion'])
 
         # --- Enhancement Phase ---
         print("\n--- Enhancement Phase ---")
         logger.info(f"Starting enhancement phase for topic: '{writing_output.original_query}'")
         enhancement_output: EnhancementOutput = enhancement_module.process(writing_output, max_output_tokens=module_budgets["enhancement"])
         print("Improved Text (first 500 chars):\n", enhancement_output.improved_text[:500] + "...")
+        # Evaluate enhancement output
+        print("\n--- Enhancement Evaluation ---")
+        enhancement_evaluation = evaluation_module.process(
+            enhancement_output,
+            max_output_tokens=module_budgets["evaluation"],
+            context={"phase": "enhancement", "num_pages": num_pages}
+        )
+        print(f"Enhancement Quality Score: {enhancement_evaluation['overall_score']:.2f}")
+        print(f"Enhancement Evaluation Summary: {enhancement_evaluation['evaluation_summary']}")
+        
         enhancement_reflection: ReflectionOutput = enhancement_module.reflect(enhancement_output)
         print("Enhancement Reflection:", enhancement_reflection.suggested_actions)
+        
+        # Incorporate evaluation suggestions into reflection
+        if enhancement_evaluation['improvement_suggestions'] and len(enhancement_evaluation['improvement_suggestions']) > 0:
+            print("Enhancement Improvement Suggestions:", enhancement_evaluation['improvement_suggestions'][0]['suggestion'])
 
         # --- Grammar and Style Phase ---
         print("\n--- Grammar and Style Phase ---")
@@ -269,13 +327,58 @@ def main():
         print("Final Text (first 500 chars):\n", style_output.final_text[:500] + "...")
         print("Grammar Fixes:", len(style_output.grammar_fixes))
         print("Paragraph Structure:", "Issues detected" if style_output.paragraph_structure.get("structure_issues") else "No issues")
+        # Evaluate style output
+        print("\n--- Style Evaluation ---")
+        style_evaluation = evaluation_module.process(
+            style_output,
+            max_output_tokens=module_budgets["evaluation"],
+            context={"phase": "style", "num_pages": num_pages, "style": args.style}
+        )
+        print(f"Style Quality Score: {style_evaluation['overall_score']:.2f}")
+        print(f"Style Evaluation Summary: {style_evaluation['evaluation_summary']}")
+        
         style_reflection: ReflectionOutput = grammar_style_module.reflect(style_output)
         print("Style Reflection:", style_reflection.suggested_actions)
+        
+        # Incorporate evaluation suggestions into reflection
+        if style_evaluation['improvement_suggestions'] and len(style_evaluation['improvement_suggestions']) > 0:
+            print("Style Improvement Suggestions:", style_evaluation['improvement_suggestions'][0]['suggestion'])
 
-        # --- Final Reflection ---
-        print("\n--- Final Reflection ---")
+        # --- Final Evaluation and Reflection ---
+        print("\n--- Final Evaluation and Reflection ---")
+        logger.info(f"Starting final evaluation for topic: '{style_output.original_query}'")
+        
+        # Final comprehensive evaluation
+        final_evaluation = evaluation_module.process(
+            style_output.final_text,
+            max_output_tokens=module_budgets["evaluation"],
+            context={"phase": "final", "num_pages": num_pages, "style": args.style, "original_query": style_output.original_query},
+            detailed=True  # Get detailed results for final evaluation
+        )
+        
+        print(f"Final Content Quality Score: {final_evaluation['overall_score']:.2f}")
+        print(f"Final Evaluation Summary: {final_evaluation['evaluation_summary']}")
+        
+        # Print dimension scores
+        print("\nQuality Dimension Scores:")
+        for dimension, score in final_evaluation['dimension_scores'].items():
+            print(f"- {dimension}: {score:.2f}")
+        
+        # Top 3 improvement suggestions
+        if final_evaluation['improvement_suggestions']:
+            print("\nTop Improvement Suggestions:")
+            for i, suggestion in enumerate(final_evaluation['improvement_suggestions'][:3], 1):
+                print(f"{i}. {suggestion['suggestion']}")
+        
+        # Final reflection incorporating evaluation results
+        reflection_input = {
+            "final_text": style_output.final_text,
+            "original_query": style_output.original_query,
+            "evaluation_results": final_evaluation
+        }
+        
         logger.info(f"Starting final reflection for topic: '{style_output.original_query}'")
-        final_reflection: ReflectionOutput = reflection_module.process(style_output, max_output_tokens=module_budgets["reflection"])
+        final_reflection: ReflectionOutput = reflection_module.process(reflection_input, max_output_tokens=module_budgets["reflection"])
         print("Final System Reflection Score:", final_reflection.score)
         print("Final Suggested Actions:", final_reflection.suggested_actions)
         
@@ -301,24 +404,49 @@ def main():
             print(f"Error saving output file: {e}")
             logger.error(f"Error saving output file: {e}")
             
-        # Final topic continuity validation
-        logger.info(f"Validating final topic continuity for: '{args.query}'")
+        # Save evaluation results with the document
+        evaluation_filename = f"{sanitize_filename(args.query)}_evaluation.json"
+        evaluation_path = os.path.join(OUTPUT_DIR, evaluation_filename)
         
-        # Simple validation to check if key terms from original query appear in final content
+        try:
+            import json
+            with open(evaluation_path, 'w', encoding='utf-8') as f:
+                # Create a simplified version of the evaluation results for storage
+                simplified_evaluation = {
+                    "overall_score": final_evaluation['overall_score'],
+                    "dimension_scores": final_evaluation['dimension_scores'],
+                    "improvement_suggestions": final_evaluation['improvement_suggestions'],
+                    "evaluation_summary": final_evaluation['evaluation_summary'],
+                    "timestamp": datetime.now().isoformat()
+                }
+                json.dump(simplified_evaluation, f, indent=2)
+            print(f"Evaluation results saved to: {os.path.abspath(evaluation_path)}")
+        except Exception as e:
+            logger.error(f"Error saving evaluation results: {e}")
+        
+        # Use evaluation framework's topic continuity validation from final_evaluation
+        # Extract factual integrity and relevance scores as indicators of topic continuity
+        factual_score = final_evaluation['dimension_scores'].get('factual_integrity', 0)
+        relevance_score = final_evaluation['dimension_scores'].get('quality', 0)
+        
+        # Calculate topic continuity score (combining with traditional approach)
         original_query_terms = set(term.lower() for term in args.query.split() if len(term) > 3)
         final_content_lower = style_output.final_text.lower()
         matching_terms = [term for term in original_query_terms if term in final_content_lower]
-        topic_match_ratio = len(matching_terms) / len(original_query_terms) if original_query_terms else 1.0
+        term_match_ratio = len(matching_terms) / len(original_query_terms) if original_query_terms else 1.0
         
-        if topic_match_ratio < 0.7:
+        # Combined topic continuity score
+        topic_continuity_score = (term_match_ratio * 0.6) + (factual_score * 0.2) + (relevance_score * 0.2)
+        
+        if topic_continuity_score < 0.7:
             logger.warning(f"TOPIC DRIFT DETECTED in final output! Original query: '{args.query}'")
-            logger.warning(f"Only {len(matching_terms)}/{len(original_query_terms)} key terms found in final content")
+            logger.warning(f"Topic continuity score: {topic_continuity_score:.2f}")
             print("\n⚠️ WARNING: Potential topic drift detected in final content!")
             print(f"Original query: '{args.query}'")
-            print(f"Topic alignment score: {topic_match_ratio:.2f}")
+            print(f"Topic continuity score: {topic_continuity_score:.2f}")
         else:
-            logger.info(f"Topic continuity maintained. Alignment score: {topic_match_ratio:.2f}")
-            print(f"\n✅ Topic continuity successfully maintained (score: {topic_match_ratio:.2f})")
+            logger.info(f"Topic continuity maintained. Score: {topic_continuity_score:.2f}")
+            print(f"\n✅ Topic continuity successfully maintained (score: {topic_continuity_score:.2f})")
 
     except Exception as e:
         print(f"\nAn error occurred during the pipeline execution: {e}")

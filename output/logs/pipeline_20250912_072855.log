@@ -1,0 +1,38 @@
+2025-09-12 07:29:30,370 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-12 07:29:30,371 - content_pipeline - INFO - Starting pipeline with original query: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:29:30,371 - research - INFO - Processing query topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:29:30,427 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Impact%20of%20artificial%20intelligence%20on%20healthcare): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-12 07:29:30,692 - primp - INFO - response: https://www.bing.com/search?q=Impact+of+artificial+intelligence+on+healthcare&pq=Impact+of+artificial+intelligence+on+healthcare&cc=wt&filters=ex1%3A%22ez5_19978_20343%22 200
+2025-09-12 07:29:31,560 - primp - INFO - response: https://yandex.com/search/site/?text=Impact+of+artificial+intelligence+on+healthcare&web=1&searchid=8861502 200
+2025-09-12 07:29:31,591 - primp - INFO - response: https://search.yahoo.com/search;_ylt=HwVD71glK_pgnB-XJJVEjQfO;_ylu=aYHyczd-kTiuxYSLgmzkqCIdc8Q8mI6QocuC04PBQeLbaiY?p=Impact+of+artificial+intelligence+on+healthcare&btf=y 200
+2025-09-12 07:29:35,571 - research - INFO - Generating summary for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:29:49,250 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:29:49,261 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:29:49,262 - content_pipeline - INFO - Saving research output to: output\researches\impact_of_artificial_intelligence_on_healthcare.txt
+2025-09-12 07:29:49,266 - content_pipeline - INFO - Starting planning phase for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:30:10,769 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:10,779 - content_pipeline - INFO - Starting writing phase for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:30:28,071 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:28,084 - content_pipeline - INFO - Starting enhancement phase for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:30:37,557 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:42,056 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:49,543 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:52,854 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:30:59,312 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:03,816 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:13,293 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:18,170 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:24,887 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:28,083 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:35,128 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:39,940 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:48,174 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:53,268 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:31:59,441 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:32:12,236 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:32:12,251 - content_pipeline - INFO - Starting grammar and style phase for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:32:40,093 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:32:40,316 - content_pipeline - INFO - Starting final evaluation for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:32:40,346 - content_pipeline - INFO - Starting final reflection for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:32:48,979 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:32:48,993 - content_pipeline - INFO - Topic continuity maintained. Score: 0.90
