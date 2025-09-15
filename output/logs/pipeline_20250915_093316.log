@@ -1,0 +1,31 @@
+2025-09-15 09:33:23,036 - content_pipeline - INFO - Pipeline initialized with enhanced registry context
+2025-09-15 09:33:23,037 - content_pipeline - INFO - Initializing enhanced document structure integration
+2025-09-15 09:33:23,037 - root - WARNING - Template 'None' not found, using 'academic_paper'
+2025-09-15 09:33:23,038 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:33:23,039 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:33:23,040 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-15 09:33:23,046 - content_pipeline - INFO - Callback registered for phase: planning
+2025-09-15 09:33:23,046 - content_pipeline - INFO - Callback registered for phase: writing
+2025-09-15 09:33:23,047 - content_pipeline - INFO - Callback registered for phase: enhancement
+2025-09-15 09:33:23,047 - content_pipeline - INFO - Callback registered for phase: validation
+2025-09-15 09:33:23,047 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-15 09:33:23,048 - content_pipeline - INFO - Starting pipeline with original query: 'renewable energy sources and sustainability'
+2025-09-15 09:33:23,049 - research - INFO - Processing query topic: 'renewable energy sources and sustainability'
+2025-09-15 09:33:23,397 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=renewable%20energy%20sources%20and%20sustainability): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-15 09:33:23,469 - primp - INFO - response: https://www.bing.com/search?q=renewable+energy+sources+and+sustainability&pq=renewable+energy+sources+and+sustainability&cc=wt&filters=ex1%3A%22ez5_19981_20346%22 200
+2025-09-15 09:33:23,987 - primp - INFO - response: https://www.google.com/search?q=renewable+energy+sources+and+sustainability&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_xmZvDsZsap83lz0A-A1c_x4_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-15 09:33:24,199 - primp - INFO - response: https://search.yahoo.com/search;_ylt=3ru02ZHGXDhM_5Cm-VK5aYRf;_ylu=W0zQInlEFxNNeXig8WsED-pJ8oKhh3xRnVI3JLsg2fi9YZk?p=renewable+energy+sources+and+sustainability&btf=y 200
+2025-09-15 09:33:24,402 - primp - INFO - response: https://search.brave.com/search?q=renewable+energy+sources+and+sustainability&source=web&tf=py 200
+2025-09-15 09:33:24,702 - primp - INFO - response: https://yandex.com/search/site/?text=renewable+energy+sources+and+sustainability&web=1&searchid=8640140 200
+2025-09-15 09:33:24,702 - primp - INFO - response: https://www.mojeek.com/search?q=renewable+energy+sources+and+sustainability 200
+2025-09-15 09:33:28,669 - research - INFO - Generating summary for topic: 'renewable energy sources and sustainability'
+2025-09-15 09:33:30,227 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-09-15 09:33:30,229 - research - ERROR - LLM invocation error: Error code: 400 - {'error': {'message': 'max_tokens is too large: 33000. This model supports at most 16384 completion tokens, whereas you provided 33000.', 'type': 'invalid_request_error', 'param': 'max_tokens', 'code': 'invalid_value'}}
+2025-09-15 09:33:30,231 - content_pipeline - INFO - Research phase completed, maintaining topic: 'renewable energy sources and sustainability'
+2025-09-15 09:33:30,232 - content_pipeline - INFO - Saving research output to: output\researches\renewable energy sources and sustainability.txt
+2025-09-15 09:33:30,234 - research - CRITICAL - Topic drift detected! Match ratio: 0.00
+2025-09-15 09:33:30,235 - research - CRITICAL - Query terms: {'energy', 'sustainability', 'renewable', 'sources'}
+2025-09-15 09:33:30,235 - research - CRITICAL - Matching terms: []
+2025-09-15 09:33:30,236 - content_pipeline - INFO - Starting planning phase for topic: 'renewable energy sources and sustainability'
+2025-09-15 09:33:30,236 - content_pipeline - INFO - Triggering 1 callbacks for phase: planning
+2025-09-15 09:33:30,238 - content_pipeline - ERROR - Planning phase failed: CRITICAL ERROR: Severe topic drift detected! Original query: 'renewable energy sources and sustainability'. Match ratio: 0.00

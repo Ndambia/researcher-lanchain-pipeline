@@ -115,10 +115,15 @@ class ConfigManager:
         
         if provider == "openai":
             config_data["provider"] = "openai"
-            config_data["model_name"] = config_data.get("model_name", os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo"))
-            config_data["api_key"] = config_data.get("api_key", os.getenv("OPENAI_API_KEY"))
-            config_data["api_base"] = config_data.get("api_base", os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1"))
-            config_data["max_output_tokens"] = int(config_data.get("max_output_tokens", os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000")))
+            # Prioritize config file values over environment variables
+            if "model_name" not in config_data:
+                config_data["model_name"] = os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo")
+            if "api_key" not in config_data:
+                config_data["api_key"] = os.getenv("OPENAI_API_KEY")
+            if "api_base" not in config_data:
+                config_data["api_base"] = os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1")
+            if "max_output_tokens" not in config_data:
+                config_data["max_output_tokens"] = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))
             
             # Handle larger context windows for newer models
             default_context_tokens = "4096"
@@ -129,8 +134,8 @@ class ConfigManager:
                 else:  # Regular GPT-4 models
                     default_context_tokens = "8192"
             
-            config_data["max_context_tokens"] = int(config_data.get("max_context_tokens",
-                                                  os.getenv("OPENAI_MAX_CONTEXT_TOKENS", default_context_tokens)))
+            if "max_context_tokens" not in config_data:
+                config_data["max_context_tokens"] = int(os.getenv("OPENAI_MAX_CONTEXT_TOKENS", default_context_tokens))
             
             # Additional params from env, overriding file if present
             config_data["additional_params"] = config_data.get("additional_params", {})

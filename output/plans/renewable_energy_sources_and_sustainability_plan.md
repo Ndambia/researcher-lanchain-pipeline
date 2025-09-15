@@ -1,9 +1,9 @@
-# Content Plan: Renewable energy sources and sustainability
+# Content Plan: renewable energy sources and sustainability
 
-## Overview of Renewable energy sources and sustainability
+## Overview of renewable energy sources and sustainability
 
 ### Content Goals
-- Introduce the impact and significance of Renewable energy sources and sustainability
+- Introduce the impact and significance of renewable energy sources and sustainability
 - Present key research findings
 - Outline document structure
 

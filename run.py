@@ -127,15 +127,9 @@ def main():
             elif provider_choice == "2":
                 # Configure for OpenAI
                 try:
-                    config_manager.update_config(
-                        provider="openai",
-                        model_name=os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo"),
-                        api_key=os.getenv("OPENAI_API_KEY"),  # Explicitly include the API key
-                        api_base=os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1"),
-                        additional_params={
-                            "temperature": 0.7
-                        }
-                    )
+                    # Use existing config, only update if needed
+                    if config_manager.config.provider != "openai":
+                        config_manager.update_config(provider="openai")
                     print(f"LLM provider set to {config_manager.config.provider} with model: {config_manager.config.model_name}")
                 except Exception as e:
                     print(f"Failed to set OpenAI provider: {e}")
@@ -165,25 +159,35 @@ def main():
 
     # --- Dynamic Token Budgets per Module ---
     # Scale token budgets based on the number of pages
+    # Get max context tokens from config
+    max_context_tokens = config_manager.config.max_context_tokens
+    # Cap output tokens at 15K to stay well within model limits
+    max_output_tokens = min(15000, config_manager.config.max_output_tokens)
+
+    # Base budgets as percentages of max output tokens
     base_budgets = {
-        "research": 1000,   # Base tokens for detailed research notes
-        "planning": 500,    # Base for structured outline
-        "writing": 4000,    # Base for generating long-form text
-        "enhancement": 2000, # Base for refining a draft
-        "grammar_style": 2000, # Base for grammar and style enforcement
-        "evaluation": 1500, # Base for quality evaluation
-        "reflection": 500   # Base for concise feedback
+        "research": max_output_tokens,      # Full output tokens for research
+        "planning": max_output_tokens // 4, # 25% for outline
+        "writing": max_output_tokens,       # Full output tokens for content
+        "enhancement": max_output_tokens,   # Full output tokens for refinement
+        "grammar_style": max_output_tokens // 2, # 50% for style fixes
+        "evaluation": max_output_tokens // 3,    # 33% for evaluation
+        "reflection": max_output_tokens // 4     # 25% for feedback
     }
     
-    # Scale token budgets with page count
+    # Scale budgets with page count but respect token limits
     module_budgets = {}
     for module, base_budget in base_budgets.items():
         # Scale research, writing, and enhancement modules with page count
         if module in ["research", "writing", "enhancement"]:
-            module_budgets[module] = base_budget * num_pages
+            # Scale but cap at max_output_tokens
+            # Scale budget based on pages but cap at max_output_tokens
+            module_budgets[module] = min(base_budget * num_pages // 33, max_output_tokens)
         else:
-            # Planning and reflection scale less aggressively
-            module_budgets[module] = int(base_budget + (base_budget * 0.2 * (num_pages - 1)))
+            # Other modules scale less aggressively and are capped
+            # Scale other modules but keep within limits
+            scaled_budget = int(base_budget + (base_budget * 0.2 * (num_pages - 1)))
+            module_budgets[module] = min(scaled_budget, max_output_tokens)  # Same cap for consistency
             
     print(f"Token budgets adjusted for {num_pages} pages: {module_budgets}")
 
@@ -228,8 +232,8 @@ def main():
         pipeline = Pipeline()
         
         # Load document structure configuration
-        doc_config = config_manager.config.get("document_structure", {})
-        if not doc_config.get("enabled", True):
+        doc_config = config_manager.config.document_structure
+        if not doc_config.enabled:
             logger.warning("Document structure features are disabled in configuration")
         else:
             logger.info("Initializing enhanced document structure integration")
@@ -383,17 +387,13 @@ def main():
         print("\n--- Enhancement Phase ---")
         logger.info(f"Starting enhancement phase for topic: '{writing_output.original_query}'")
         
-        # Trigger pre-enhancement callbacks
-        pipeline_mock.trigger_callbacks("enhancement", 0.1, {
-            "current_module": "enhancement",
-            "current_section": ""
-        })
-        
         # Execute enhancement phase with pipeline integration
         try:
             pipeline.trigger_callbacks("enhancement", 0.1, {
                 "phase": "enhancement",
-                "input": writing_output
+                "input": writing_output,
+                "current_module": "enhancement",
+                "current_section": ""
             })
             
             enhancement_output: EnhancementOutput = enhancement_module.process(
@@ -403,17 +403,13 @@ def main():
             
             pipeline.trigger_callbacks("enhancement", 0.9, {
                 "phase": "enhancement",
-                "output": enhancement_output
+                "output": enhancement_output,
+                "current_module": "enhancement",
+                "current_section": ""
             })
         except Exception as e:
             logger.error(f"Enhancement phase failed: {str(e)}")
             raise
-        
-        # Trigger post-enhancement callbacks for document structure
-        pipeline_mock.trigger_callbacks("enhancement", 0.7, {
-            "current_module": "enhancement",
-            "current_section": ""
-        })
         print("Improved Text (first 500 chars):\n", enhancement_output.improved_text[:500] + "...")
         # Evaluate enhancement output
         print("\n--- Enhancement Evaluation ---")
@@ -498,24 +494,32 @@ def main():
         print("Final System Reflection Score:", final_reflection.score)
         print("Final Suggested Actions:", final_reflection.suggested_actions)
         
-        # Save the final enhanced content to the Final Report directory with query name
-        final_report_filename = f"{sanitize_filename(args.query)}.md"
-        final_report_path = os.path.join(FINAL_REPORT_DIR, final_report_filename)
+        # Get the sanitized query name
+        from enhanced_core import get_standard_output_path
         
-        # Override with custom path if specified and not the default
+        # Define a single standardized path for the final report
+        final_report_path = get_standard_output_path(FINAL_REPORT_DIR, args.query, extension="md")
+        
+        # Only use a custom path if explicitly provided and different from the default "output.md"
         output_path = args.output if args.output != "output.md" else final_report_path
+        
+        logger.info(f"Final report will be saved to: {final_report_path}")
+        if output_path != final_report_path:
+            logger.info(f"Custom output path specified: {output_path}")
         
         print(f"\n--- Saving Final Output ---")
         try:
-            with open(output_path, 'w', encoding='utf-8') as f:
-                f.write(style_output.final_text)
-            print(f"Final content saved to: {os.path.abspath(output_path)}")
+            # Only save to one location - either the custom path or the standard Final Report directory
+            target_path = output_path
             
-            # If using a custom path, also save to the standard Final Report directory
-            if output_path != final_report_path:
-                with open(final_report_path, 'w', encoding='utf-8') as f:
-                    f.write(style_output.final_text)
-                print(f"Final report also saved to: {os.path.abspath(final_report_path)}")
+            # Check if the final_report_path already exists, to avoid duplicate outputs
+            if os.path.exists(final_report_path) and output_path != final_report_path:
+                logger.info(f"Final report already exists at: {final_report_path}, using this as the primary output")
+                target_path = final_report_path
+            
+            with open(target_path, 'w', encoding='utf-8') as f:
+                f.write(style_output.final_text)
+            print(f"Final content saved to: {os.path.abspath(target_path)}")
         except Exception as e:
             print(f"Error saving output file: {e}")
             logger.error(f"Error saving output file: {e}")

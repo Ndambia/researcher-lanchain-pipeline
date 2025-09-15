@@ -328,6 +328,37 @@ class GrammarStyleModule(Module):
                     "suggestion": issue["suggestion"]
                 })
         
+        # Import the title page generator to ensure we add a title page
+        from title_page_generator import TitlePageGenerator
+        
+        # Check if the document already has a title page
+        has_title_page = False
+        if "<div align=\"center\">" in final_text[:500] and ("# " in final_text[:500] or "**Author" in final_text[:500]):
+            has_title_page = True
+            print("GrammarStyleModule: Title page already detected in document")
+        
+        # If no title page is found, generate and add one
+        if not has_title_page:
+            print("GrammarStyleModule: No title page found, adding one")
+            title_page_generator = TitlePageGenerator()
+            
+            # Generate title page with document title and generic metadata
+            title_page = title_page_generator.generate_title_page(
+                title=enhancement.original_query,
+                authors=["Author"],  # This could be customized
+                date=None,  # Current date will be used
+                institution="Institution Name"  # This could be customized
+            )
+            
+            # Prepend title page to the final text
+            final_text = title_page + "\n\n" + final_text
+            
+            # Add to style log
+            style_log.append({
+                "type": "title_page_addition",
+                "description": "Added title page to document"
+            })
+        
         return StyleOutput(
             final_text=final_text,
             style_log=style_log,

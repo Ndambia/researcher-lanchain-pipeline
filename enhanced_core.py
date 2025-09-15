@@ -16,26 +16,111 @@ existing pipeline stages (research, planning, writing, enhancement, grammar_styl
 """
 
 import re
-from typing import Dict, Any, List, Optional, Union
+import json
+from typing import Dict, Any, List, Optional, Union, Tuple
 
-def sanitize_filename(filename: str) -> str:
+def validate_content_length(content: str, config: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+    """
+    Validate content length against configured targets.
+    
+    Args:
+        content: The content to validate
+        config: Configuration dictionary containing length validation settings
+        
+    Returns:
+        Tuple of (is_valid, metrics)
+    """
+    length_config = config.get("additional_params", {}).get("length_validation", {})
+    if not length_config.get("enabled", False):
+        return True, {}
+        
+    target_pages = length_config.get("target_pages", 33)
+    min_tokens = length_config.get("min_tokens_per_page", 650) * target_pages
+    max_tokens = length_config.get("max_tokens_per_page", 750) * target_pages
+    
+    tokens = estimate_tokens(content)
+    page_size = config.get("document_structure", {}).get("formatting", {}).get("page_size", {})
+    words_per_page = page_size.get("words_per_page", 500)
+    tokens_per_word = page_size.get("tokens_per_word", 1.3)
+    
+    estimated_pages = tokens / (words_per_page * tokens_per_word)
+    
+    metrics = {
+        "total_tokens": tokens,
+        "estimated_pages": estimated_pages,
+        "target_pages": target_pages,
+        "min_required_tokens": min_tokens,
+        "max_allowed_tokens": max_tokens
+    }
+    
+    is_valid = min_tokens <= tokens <= max_tokens
+    
+    return is_valid, metrics
+
+def estimate_tokens(text: str) -> int:
+    """
+    Estimate the number of tokens in a text string.
+    
+    Args:
+        text: The text to analyze
+        
+    Returns:
+        Estimated token count
+    """
+    # Rough estimation: 1.3 tokens per word for academic text
+    words = len(text.split())
+    return int(words * 1.3)
+
+def sanitize_filename(filename: str, replace_spaces: bool = True) -> str:
     """
     Sanitize a filename by removing or replacing invalid characters.
     
     Args:
         filename: The filename to sanitize
+        replace_spaces: Whether to replace spaces with underscores (default: True)
         
     Returns:
         A sanitized version of the filename safe for file system use
     """
     # Replace invalid characters with underscores
     sanitized = re.sub(r'[<>:"/\\|?*]', '_', filename)
+    
+    # Replace spaces with underscores if specified
+    if replace_spaces:
+        sanitized = sanitized.replace(' ', '_')
+        
     # Remove any leading/trailing whitespace and periods
     sanitized = sanitized.strip('. ')
+    
     # Ensure the filename is not empty
     if not sanitized:
         sanitized = 'untitled'
+        
     return sanitized
+
+def get_standard_output_path(base_dir: str, filename: str, suffix: str = "", extension: str = "md") -> str:
+    """
+    Generate a standardized output file path to ensure consistency.
+    
+    Args:
+        base_dir: Base directory for the output
+        filename: Original filename (will be sanitized)
+        suffix: Optional suffix to add (e.g., "_draft", "_plan")
+        extension: File extension (default: "md")
+        
+    Returns:
+        Standardized file path
+    """
+    # Ensure directory exists
+    ensure_directory(base_dir)
+    
+    # Sanitize filename and add suffix
+    sanitized = sanitize_filename(filename)
+    if suffix:
+        sanitized = f"{sanitized}{suffix}"
+        
+    # Create full path
+    return os.path.join(base_dir, f"{sanitized}.{extension}")
 
 import logging
 from dataclasses import dataclass, field
@@ -61,8 +146,24 @@ from section_formatter import SectionFormatter
 from executive_summary_manager import ExecutiveSummaryManager
 from enhanced_structure_template_manager import EnhancedStructureTemplateManager
 
-# Create logger
+# Configure logging
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
+
+# Add file handler for detailed logging
+import os
+from datetime import datetime
+
+log_dir = "output/logs"
+os.makedirs(log_dir, exist_ok=True)
+log_file = os.path.join(log_dir, f"document_length_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
+file_handler = logging.FileHandler(log_file)
+file_handler.setLevel(logging.INFO)
+
+# Create formatters and add them to the handlers
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+file_handler.setFormatter(formatter)
+logger.addHandler(file_handler)
 
 class EnhancedContextManager(ContextManager):
     """
@@ -171,26 +272,120 @@ class EnhancedModuleRegistry(ModuleRegistry):
         for module_name in ["research", "planning", "writing", "enhancement", "grammar_style"]:
             module = self.get_module(module_name)
             
-            # Get max_output_tokens for the current module from budgets
-            max_output_tokens = module_budgets.get(module_name, 2000)
+            # Get max_output_tokens for the current module from budgets with increased defaults
+            default_budgets = {
+                "research": 5000,
+                "planning": 6000,
+                "writing": 8000,
+                "enhancement": 7000,
+                "grammar_style": 6000
+            }
+            max_output_tokens = module_budgets.get(module_name, default_budgets.get(module_name, 5000))
+            
+            # Log token budget for this module
+            logger.info(f"Module {module_name} token budget: {max_output_tokens}")
+            
+            # Track input content length
+            if hasattr(current_input, 'draft_text'):
+                input_tokens = estimate_tokens(current_input.draft_text)
+                logger.info(f"Module {module_name} input length: {input_tokens} tokens")
+                # Adjust page estimation for academic writing (500 words/page, 1.3 tokens/word)
+                estimated_pages = input_tokens / (500 * 1.3)
+                logger.info(f"Module {module_name} estimated input pages: {estimated_pages:.1f}")
+                
+                # Validate against target length (33 pages)
+                target_pages = 33
+                if estimated_pages < target_pages * 0.9:  # More than 10% below target
+                    logger.warning(f"Content length below target: {estimated_pages:.1f}/{target_pages} pages")
             
             # Validate input
             if not module.validate_input(current_input):
                 raise ValueError(f"Invalid input for module {module_name}")
             
-            # Before processing, trigger pre-callbacks for document structure
+            # Load config for length validation
+            with open("llm_config.json", "r") as f:
+                config = json.load(f)
+                
+            # Before processing, validate input length and trigger callbacks
+            if hasattr(current_input, 'draft_text'):
+                is_valid, metrics = validate_content_length(current_input.draft_text, config)
+                logger.info(f"Pre-{module_name} length validation:")
+                logger.info(json.dumps(metrics, indent=2))
+                if not is_valid:
+                    logger.warning(f"Content length validation failed for {module_name} input")
+                    
             pipeline_mock.trigger_callbacks(module_name, 0.1, {"current_module": module_name})
             
-            # Process input
-            output = module.process(
-                current_input,
-                max_output_tokens=max_output_tokens
-            )
+            # Process input with length preservation
+            try:
+                # First attempt at processing
+                output = module.process(
+                    current_input,
+                    max_output_tokens=max_output_tokens
+                )
+                
+                # Check output length and regenerate if needed
+                if hasattr(output, 'draft_text'):
+                    is_valid, metrics = validate_content_length(output.draft_text, config)
+                    attempts = 0
+                    max_attempts = 3
+                    
+                    while (not is_valid or metrics['estimated_pages'] < metrics['target_pages'] * 0.9) and attempts < max_attempts:
+                        logger.warning(f"Output length insufficient ({metrics['estimated_pages']:.1f}/{metrics['target_pages']} pages), attempting regeneration")
+                        
+                        # Increase token budget for next attempt
+                        max_output_tokens = min(int(max_output_tokens * 1.2), config['max_output_tokens'])
+                        logger.info(f"Increased token budget to {max_output_tokens}")
+                        
+                        # Regenerate content
+                        output = module.process(
+                            current_input,
+                            max_output_tokens=max_output_tokens
+                        )
+                        
+                        # Recheck length
+                        is_valid, metrics = validate_content_length(output.draft_text, config)
+                        attempts += 1
+                        
+                    if attempts == max_attempts and not is_valid:
+                        logger.error(f"Failed to generate content of sufficient length after {max_attempts} attempts")
+                        
+            except Exception as e:
+                logger.error(f"Error processing {module_name}: {str(e)}")
+                raise
             
-            # After processing, apply document structure enhancements
+            # Track output content length
+            if hasattr(output, 'draft_text'):
+                output_tokens = estimate_tokens(output.draft_text)
+                logger.info(f"Module {module_name} output length: {output_tokens} tokens")
+                # Check for significant content loss
+                if hasattr(current_input, 'draft_text'):
+                    # Check for content loss and validate against target length
+                    if output_tokens < input_tokens * 0.95:  # More than 5% content loss
+                        logger.warning(f"Module {module_name} content truncation detected!")
+                        logger.warning(f"Input tokens: {input_tokens}, Output tokens: {output_tokens}")
+                        logger.warning(f"Content loss: {((input_tokens - output_tokens) / input_tokens) * 100:.1f}%")
+                        
+                    # Calculate output pages
+                    output_pages = output_tokens / (500 * 1.3)
+                    if output_pages < target_pages * 0.9:  # More than 10% below target
+                        logger.error(f"Output length significantly below target: {output_pages:.1f}/{target_pages} pages")
+                        logger.error("Consider increasing token budget or adjusting content generation")
+            
+            # After processing, validate output length and apply enhancements
+            if hasattr(output, 'draft_text') or hasattr(output, 'improved_text') or hasattr(output, 'final_text'):
+                content = getattr(output, 'draft_text', None) or getattr(output, 'improved_text', None) or getattr(output, 'final_text', None)
+                is_valid, metrics = validate_content_length(content, config)
+                logger.info(f"Post-{module_name} length validation:")
+                logger.info(json.dumps(metrics, indent=2))
+                if not is_valid:
+                    logger.error(f"Content length validation failed for {module_name} output")
+                    logger.error(f"Expected {metrics['target_pages']} pages, got {metrics['estimated_pages']:.1f} pages")
+                    
             pipeline_mock.trigger_callbacks(module_name, 0.7, {
                 "current_module": module_name,
-                "current_section": getattr(output, "current_section", "")
+                "current_section": getattr(output, "current_section", ""),
+                "length_metrics": metrics if 'metrics' in locals() else {}
             })
             
             # Maintain topic continuity
@@ -458,8 +653,34 @@ def apply_title_page(style_output: StyleOutput, context_manager: EnhancedContext
         institution="Institution Name"  # This could be customized
     )
     
-    # Prepend title page to the final text
-    final_text_with_title = title_page + "\n\n" + style_output.final_text
+    # Check if the document has a title page placeholder
+    if "<!-- TITLE PAGE -->" in style_output.final_text and "<!-- END TITLE PAGE -->" in style_output.final_text:
+        # Replace placeholder with actual title page
+        title_page_start = style_output.final_text.find("<!-- TITLE PAGE -->")
+        title_page_end = style_output.final_text.find("<!-- END TITLE PAGE -->") + len("<!-- END TITLE PAGE -->")
+        final_text_with_title = (
+            style_output.final_text[:title_page_start] +
+            title_page +
+            style_output.final_text[title_page_end:]
+        )
+        logger.info("Title page placeholder replaced with actual title page")
+    else:
+        # No placeholder found, just prepend the title page
+        # First check if there's already a title page by looking for patterns
+        has_title_page = False
+        
+        # Check for common title page patterns
+        if "<div align=\"center\">" in style_output.final_text[:500] and "# " in style_output.final_text[:500]:
+            beginning = style_output.final_text[:800]  # Check first 800 chars for title page elements
+            if "**Author" in beginning or "## " in beginning:
+                has_title_page = True
+                logger.info("Title page already detected in document, not adding another")
+                final_text_with_title = style_output.final_text
+        
+        if not has_title_page:
+            # No title page found, prepend it
+            final_text_with_title = title_page + "\n\n" + style_output.final_text
+            logger.info("No title page found, prepending title page to document")
     
     # Update the style output with title page
     style_output.final_text = final_text_with_title
@@ -469,7 +690,7 @@ def apply_title_page(style_output: StyleOutput, context_manager: EnhancedContext
     context_manager.update("has_title_page", True)
     logger.info("Generated and added title page to final document")
 
-def finalize_enhanced_document(results: Dict[str, Dict[str, Any]], context_manager: EnhancedContextManager) -> None:
+def finalize_enhanced_document(results: Dict[str, Dict[str, Any]], context_manager: EnhancedContextManager) -> Dict[str, Any]:
     """
     Finalize the enhanced document with all components.
     
@@ -496,12 +717,62 @@ def finalize_enhanced_document(results: Dict[str, Dict[str, Any]], context_manag
         "institution": "Institution Name"  # This could be customized
     }
     
-    # Generate complete document with all components
-    enhanced_document = document_service.generate_complete_document(title, metadata)
+    # Use the existing document from context rather than generating a new one
+    enhanced_document = final_content
     
-    # Store the enhanced document in context
+    # Only generate a new document if one doesn't already exist
+    if not enhanced_document or len(enhanced_document.strip()) < 100:
+        logger.info("No existing document found, generating a new complete document")
+        enhanced_document = document_service.generate_complete_document(title, metadata)
+    else:
+        logger.info("Using existing document from grammar_style output")
+        
+        # Check if document already has a title page
+        has_title_page = False
+        
+        # Check for title page placeholder or actual title page
+        if "<!-- TITLE PAGE -->" in enhanced_document:
+            has_title_page = True
+        elif "<div align=\"center\">" in enhanced_document[:500] and "# " in enhanced_document[:500]:
+            beginning = enhanced_document[:800]  # Check first 800 chars for title page elements
+            if "**Author" in beginning or "## " in beginning:
+                has_title_page = True
+        
+        # If no title page is found, add one
+        if not has_title_page:
+            logger.info("No title page found in final document, adding one")
+            title_page = document_service.title_page_generator.generate_title_page(
+                title=title,
+                authors=["Author"],  # This could be customized
+                date=None,  # Current date will be used
+                institution="Institution Name"  # This could be customized
+            )
+            enhanced_document = title_page + "\n\n" + enhanced_document
+            context_manager.update("has_title_page", True)
+    
+    # Validate final document length
+    with open("llm_config.json", "r") as f:
+        config = json.load(f)
+    
+    is_valid, metrics = validate_content_length(enhanced_document, config)
+    if not is_valid:
+        logger.error("Final document length validation failed")
+        logger.error(f"Target: {metrics['target_pages']} pages, Actual: {metrics['estimated_pages']:.1f} pages")
+        if metrics['estimated_pages'] < metrics['target_pages'] * 0.9:
+            logger.error("Document is significantly shorter than requested length")
+    else:
+        logger.info(f"Final document meets length requirements: {metrics['estimated_pages']:.1f} pages")
+    
+    # Store the enhanced document and metrics in context
     context_manager.update("enhanced_document", enhanced_document)
+    context_manager.update("document_metrics", metrics)
     logger.info("Finalized enhanced document with all structural components")
+    
+    return {
+        "document": enhanced_document,
+        "metrics": metrics,
+        "validation_passed": is_valid
+    }
 
 # Create enhanced registry instance
 enhanced_registry = EnhancedModuleRegistry()

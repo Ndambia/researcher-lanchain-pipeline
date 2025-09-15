@@ -1,0 +1,7 @@
+2025-09-15 16:24:12,878 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 16:24:12,879 - document_structure - INFO - Initializing document structure components
+2025-09-15 16:24:15,228 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 16:24:15,228 - document_structure - INFO - Initializing document structure components
+2025-09-15 16:24:15,229 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-15 16:26:15,683 - document_structure - INFO - Generating enhanced table of contents
+2025-09-15 16:26:15,684 - document_structure - INFO - Table of contents generated successfully

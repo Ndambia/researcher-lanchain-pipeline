@@ -25,13 +25,13 @@ For detailed instructions on installation, configuration, and running the system
 
 The system supports multiple LLM backends through the configuration system in [`config.py`](config.py). You can configure the LLM either through a JSON file (`llm_config.json`) or environment variables. Environment variables take precedence.
 
-### Configuration via `.env` file
+### Configuration via `.env` file (Recommended for API Keys)
 
-Create a `.env` file in the root directory of your project. You can use [`.env.example`](.env.example) as a template.
+Create a `.env` file in the root directory of your project. You can use [`.env.example`](.env.example) as a template. This is the recommended approach for configuring API keys and other sensitive information as the `.env` file is excluded from git by default.
 
 ```plaintext
-# OpenAI Configuration
-OPENAI_API_KEY=your-openai-api-key-here
+# OpenAI Configuration (REQUIRED for OpenAI provider)
+OPENAI_API_KEY=your-openai-api-key-here  # REQUIRED - keep this secret!
 OPENAI_MODEL_NAME=gpt-4o-mini # Default model
 OPENAI_API_BASE=https://api.openai.com/v1
 OPENAI_MAX_OUTPUT_TOKENS=2000
@@ -66,12 +66,13 @@ DEFAULT_SEARCH_PROVIDER=serper # Set to 'serper', 'serpapi', or 'google'
 
 You can also create a `llm_config.json` file for more detailed configuration. This file will be read first, and then environment variables will override its settings.
 
+> ⚠️ **Security Warning**: Do not include API keys or other sensitive credentials in your `llm_config.json` file, especially if your repository is public. Always use environment variables (`.env` file) for sensitive information.
+
 ```json
 {
     "provider": "openai",
     "model_name": "gpt-4o-mini",
-    "api_key": "your-api-key-here",
-    "api_base": null,
+    "api_base": "https://api.openai.com/v1",
     "max_output_tokens": 2000,
     "max_context_tokens": 8192,
     "additional_params": {
@@ -80,6 +81,8 @@ You can also create a `llm_config.json` file for more detailed configuration. Th
     }
 }
 ```
+
+The system will automatically look for API keys in your environment variables when not found in the configuration file.
 
 ### Local LLM Server Management
 

@@ -1,0 +1,34 @@
+2025-09-15 09:34:30,943 - content_pipeline - INFO - Pipeline initialized with enhanced registry context
+2025-09-15 09:34:30,943 - content_pipeline - INFO - Initializing enhanced document structure integration
+2025-09-15 09:34:30,944 - root - WARNING - Template 'None' not found, using 'academic_paper'
+2025-09-15 09:34:30,945 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:34:30,946 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:34:30,947 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-15 09:34:30,953 - content_pipeline - INFO - Callback registered for phase: planning
+2025-09-15 09:34:30,954 - content_pipeline - INFO - Callback registered for phase: writing
+2025-09-15 09:34:30,954 - content_pipeline - INFO - Callback registered for phase: enhancement
+2025-09-15 09:34:30,954 - content_pipeline - INFO - Callback registered for phase: validation
+2025-09-15 09:34:30,955 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-15 09:34:30,955 - content_pipeline - INFO - Starting pipeline with original query: 'renewable energy sources and sustainability'
+2025-09-15 09:34:30,956 - research - INFO - Processing query topic: 'renewable energy sources and sustainability'
+2025-09-15 09:34:31,061 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=renewable%20energy%20sources%20and%20sustainability): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-15 09:34:31,299 - primp - INFO - response: https://www.bing.com/search?q=renewable+energy+sources+and+sustainability&pq=renewable+energy+sources+and+sustainability&cc=wt&filters=ex1%3A%22ez5_19981_20346%22 200
+2025-09-15 09:34:31,674 - primp - INFO - response: https://search.brave.com/search?q=renewable+energy+sources+and+sustainability&source=web&tf=py 200
+2025-09-15 09:34:31,774 - primp - INFO - response: https://www.google.com/search?q=renewable+energy+sources+and+sustainability&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_mnOcc24ib41jk8qGVmB11Pc_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-15 09:34:32,069 - primp - INFO - response: https://www.mojeek.com/search?q=renewable+energy+sources+and+sustainability 200
+2025-09-15 09:34:32,212 - primp - INFO - response: https://yandex.com/search/site/?text=renewable+energy+sources+and+sustainability&web=1&searchid=8546358 200
+2025-09-15 09:34:32,226 - primp - INFO - response: https://search.yahoo.com/search;_ylt=0rIOMW6EavRVBmZcvNmGYi7_;_ylu=uv_yf4MpQIgZSyI5OEdVvPPvyHx-MCOtPLPGZmNejIRBOZ4?p=renewable+energy+sources+and+sustainability&btf=y 200
+2025-09-15 09:34:35,407 - research - INFO - Generating summary for topic: 'renewable energy sources and sustainability'
+2025-09-15 09:34:48,667 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-15 09:34:48,698 - content_pipeline - INFO - Research phase completed, maintaining topic: 'renewable energy sources and sustainability'
+2025-09-15 09:34:48,699 - content_pipeline - INFO - Saving research output to: output\researches\renewable energy sources and sustainability.txt
+2025-09-15 09:34:48,703 - content_pipeline - INFO - Starting planning phase for topic: 'renewable energy sources and sustainability'
+2025-09-15 09:34:48,704 - content_pipeline - INFO - Triggering 1 callbacks for phase: planning
+2025-09-15 09:35:06,892 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-15 09:35:06,897 - content_pipeline - INFO - Triggering 1 callbacks for phase: planning
+2025-09-15 09:35:06,905 - content_pipeline - INFO - Starting writing phase for topic: 'renewable energy sources and sustainability'
+2025-09-15 09:35:06,905 - content_pipeline - INFO - Triggering 1 callbacks for phase: writing
+2025-09-15 09:35:12,524 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-15 09:35:12,535 - content_pipeline - INFO - Triggering 1 callbacks for phase: writing
+2025-09-15 09:35:12,536 - root - INFO - Document structure not fully initialized yet
+2025-09-15 09:35:12,539 - content_pipeline - INFO - Starting enhancement phase for topic: 'renewable energy sources and sustainability'
