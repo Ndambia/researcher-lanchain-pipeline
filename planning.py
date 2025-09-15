@@ -314,6 +314,6 @@ class PlanningModule(Module):
             rerun=total_sections < 3
         )
 
-# Register module instance
-from core import registry
-registry.register(PlanningModule())
+# Register module instance with enhanced registry
+from enhanced_core import enhanced_registry
+enhanced_registry.register(PlanningModule())

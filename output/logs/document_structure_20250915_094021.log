@@ -1,0 +1,7 @@
+2025-09-15 09:40:21,885 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:40:21,886 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:40:30,003 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:40:30,004 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:40:30,004 - document_structure - INFO - Initializing document structure service with context manager
+2025-09-15 09:42:25,062 - document_structure - INFO - Generating enhanced table of contents
+2025-09-15 09:42:25,063 - document_structure - ERROR - Failed to generate table of contents: No headings found in document

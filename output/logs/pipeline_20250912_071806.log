@@ -1,0 +1,13 @@
+2025-09-12 07:18:13,195 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-12 07:18:13,196 - content_pipeline - INFO - Starting pipeline with original query: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:18:13,197 - research - INFO - Processing query topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:18:13,513 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Impact%20of%20artificial%20intelligence%20on%20healthcare): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-12 07:18:14,361 - primp - INFO - response: https://search.yahoo.com/search;_ylt=xgp6ILIPLaHLkJvy0zjytiNp;_ylu=EZYSMz43K7JC9Nz-4Ula7VDRObYVL6zYnz0Vtsp-qCPyHHI?p=Impact+of+artificial+intelligence+on+healthcare&btf=y 200
+2025-09-12 07:18:14,389 - primp - INFO - response: https://www.google.com/search?q=Impact+of+artificial+intelligence+on+healthcare&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_00lBthHBRXQMGRhV_zjjWAI_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-12 07:18:14,539 - primp - INFO - response: https://www.mojeek.com/search?q=Impact+of+artificial+intelligence+on+healthcare 200
+2025-09-12 07:18:18,443 - research - INFO - Generating summary for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:18:36,705 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-12 07:18:36,724 - content_pipeline - INFO - Research phase completed, maintaining topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:18:36,725 - content_pipeline - INFO - Saving research output to: output\researches\impact_of_artificial_intelligence_on_healthcare.txt
+2025-09-12 07:18:36,729 - content_pipeline - INFO - Starting planning phase for topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:18:53,674 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"

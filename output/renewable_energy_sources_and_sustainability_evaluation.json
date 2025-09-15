@@ -1,0 +1,39 @@
+{
+  "overall_score": 0.9014035087719298,
+  "dimension_scores": {
+    "quality": 0.76,
+    "citations": 0.8999999999999999,
+    "structure": 1.0,
+    "consistency": 1.0,
+    "readability": 1.0,
+    "factual_integrity": 0.7484210526315789
+  },
+  "improvement_suggestions": [
+    {
+      "dimension": "factual_accuracy",
+      "importance": 5,
+      "suggestion": "Verify factual claims",
+      "details": "The document has a relatively low accuracy rate (42.11%). Verify all factual statements against reliable sources."
+    },
+    {
+      "dimension": "citation_density",
+      "importance": 4,
+      "suggestion": "Increase citation frequency",
+      "details": "The citation density (0.00%) is below recommended levels. Add more citations to support claims."
+    },
+    {
+      "dimension": "citation_citation",
+      "importance": 4,
+      "suggestion": "Add more citations to support claims and demonstrate research depth",
+      "details": "Citation density (0.00%) is below the minimum threshold (5.00%)"
+    },
+    {
+      "dimension": "factual_factual",
+      "importance": 4,
+      "suggestion": "Add citations or evidence for unsupported claims",
+      "details": "Document contains 22 unsupported factual claims"
+    }
+  ],
+  "evaluation_summary": "The content is of excellent quality with an overall score of 0.90. Its strongest aspect is structural organization (1.00), while factual integrity (0.75) could use the most improvement. The content is ready for submission with minor revisions.",
+  "timestamp": "2025-09-12T15:31:05.609460"
+}

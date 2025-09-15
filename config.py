@@ -22,6 +22,32 @@ except ImportError:
 load_dotenv()
 
 @dataclass
+class DocumentStructureConfig:
+    """Configuration for document structure features."""
+    enabled: bool = True
+    template: str = "comprehensive_report"
+    features: Dict[str, Any] = field(default_factory=lambda: {
+        "title_page": True,
+        "executive_summary": True,
+        "enhanced_toc": True,
+        "section_numbering": "hierarchical",
+        "validation": True
+    })
+    required_sections: List[str] = field(default_factory=lambda: [
+        "Introduction",
+        "Literature Review",
+        "Methodology",
+        "Results",
+        "Discussion",
+        "Conclusion"
+    ])
+    formatting: Dict[str, Any] = field(default_factory=lambda: {
+        "heading_style": "markdown",
+        "toc_depth": 3,
+        "page_numbers": True
+    })
+
+@dataclass
 class LLMConfig:
     """Configuration for LLM backends."""
     provider: str  # 'openai', 'local', 'ollama', etc.
@@ -31,6 +57,7 @@ class LLMConfig:
     max_output_tokens: int = 2000  # Max tokens for LLM output
     max_context_tokens: int = 4096 # Total context window (input + output)
     additional_params: Dict[str, Any] = field(default_factory=dict)
+    document_structure: DocumentStructureConfig = field(default_factory=DocumentStructureConfig)
     
     def validate(self) -> bool:
         """Validate the configuration based on provider type."""
@@ -88,10 +115,15 @@ class ConfigManager:
         
         if provider == "openai":
             config_data["provider"] = "openai"
-            config_data["model_name"] = config_data.get("model_name", os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo"))
-            config_data["api_key"] = config_data.get("api_key", os.getenv("OPENAI_API_KEY"))
-            config_data["api_base"] = config_data.get("api_base", os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1"))
-            config_data["max_output_tokens"] = int(config_data.get("max_output_tokens", os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000")))
+            # Prioritize config file values over environment variables
+            if "model_name" not in config_data:
+                config_data["model_name"] = os.getenv("OPENAI_MODEL_NAME", "gpt-3.5-turbo")
+            if "api_key" not in config_data:
+                config_data["api_key"] = os.getenv("OPENAI_API_KEY")
+            if "api_base" not in config_data:
+                config_data["api_base"] = os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1")
+            if "max_output_tokens" not in config_data:
+                config_data["max_output_tokens"] = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))
             
             # Handle larger context windows for newer models
             default_context_tokens = "4096"
@@ -102,8 +134,8 @@ class ConfigManager:
                 else:  # Regular GPT-4 models
                     default_context_tokens = "8192"
             
-            config_data["max_context_tokens"] = int(config_data.get("max_context_tokens",
-                                                  os.getenv("OPENAI_MAX_CONTEXT_TOKENS", default_context_tokens)))
+            if "max_context_tokens" not in config_data:
+                config_data["max_context_tokens"] = int(os.getenv("OPENAI_MAX_CONTEXT_TOKENS", default_context_tokens))
             
             # Additional params from env, overriding file if present
             config_data["additional_params"] = config_data.get("additional_params", {})
@@ -153,6 +185,12 @@ class ConfigManager:
         else:
             raise ValueError(f"Unsupported LLM provider: {provider}")
         
+        # Handle document structure configuration
+        doc_structure_data = config_data.pop("document_structure", {})
+        if doc_structure_data:
+            doc_structure_config = DocumentStructureConfig(**doc_structure_data)
+            config_data["document_structure"] = doc_structure_config
+            
         self.config = LLMConfig(**config_data)
         
         # Validate the configuration
@@ -168,7 +206,14 @@ class ConfigManager:
                 "api_base": self.config.api_base,
                 "max_output_tokens": self.config.max_output_tokens,
                 "max_context_tokens": self.config.max_context_tokens,
-                "additional_params": self.config.additional_params
+                "additional_params": self.config.additional_params,
+                "document_structure": {
+                    "enabled": self.config.document_structure.enabled,
+                    "template": self.config.document_structure.template,
+                    "features": self.config.document_structure.features,
+                    "required_sections": self.config.document_structure.required_sections,
+                    "formatting": self.config.document_structure.formatting
+                }
             }
             
             with open(self.config_path, 'w') as f:

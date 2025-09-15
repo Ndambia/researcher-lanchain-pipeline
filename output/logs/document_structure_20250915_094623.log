@@ -1,0 +1,5 @@
+2025-09-15 09:46:23,993 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:46:23,994 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:46:43,761 - document_structure - INFO - Initializing EnhancedDocumentStructureService with template: comprehensive_report
+2025-09-15 09:46:43,761 - document_structure - INFO - Initializing document structure components
+2025-09-15 09:46:43,762 - document_structure - INFO - Initializing document structure service with context manager

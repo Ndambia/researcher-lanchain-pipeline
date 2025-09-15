@@ -1,0 +1,37 @@
+{
+  "document_length": {
+    "target_pages": 10,
+    "actual_pages": 0.016666666666666666,
+    "deviation": -9.983333333333333,
+    "deviation_percentage": -99.83333333333333,
+    "within_target": false,
+    "assessment": "too_short"
+  },
+  "continuity": {
+    "overall_flow": 0.7,
+    "topic_continuity": 1.0,
+    "entity_consistency": 1.0,
+    "transition_quality": 0.0,
+    "assessment": "good"
+  },
+  "repetition": {
+    "average_repetition_ratio": 1.0,
+    "sections_with_repetition": 14,
+    "total_sections": 14,
+    "repetition_percentage": 100.0,
+    "assessment": "poor"
+  },
+  "topic_tracking": {
+    "topic_progression_score": 1.0,
+    "tracked_topics_count": 5,
+    "assessment": "good"
+  },
+  "overall_assessment": {
+    "length_score": 0.1666666666666714,
+    "continuity_score": 70.0,
+    "repetition_score": 0.0,
+    "topic_score": 100.0,
+    "weighted_score": 41.05,
+    "summary": "Poor pipeline performance - ContentContinuityHandler requires improvement in document length and continuity management"
+  }
+}

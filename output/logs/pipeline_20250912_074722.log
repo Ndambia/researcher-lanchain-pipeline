@@ -1,0 +1,6 @@
+2025-09-12 07:47:29,607 - content_pipeline - INFO - Evaluation framework connections established
+2025-09-12 07:47:29,608 - content_pipeline - INFO - Starting pipeline with original query: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:47:29,609 - research - INFO - Processing query topic: 'Impact of artificial intelligence on healthcare'
+2025-09-12 07:47:29,802 - ddgs.ddgs - INFO - Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Impact%20of%20artificial%20intelligence%20on%20healthcare): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: No such host is known. (os error 11001)\\n    2: No such host is known. (os error 11001)')")
+2025-09-12 07:47:30,335 - primp - INFO - response: https://www.google.com/search?q=Impact+of+artificial+intelligence+on+healthcare&filter=1&start=0&asearch=arc&async=arc_id%3Asrp_k4xvmLYKmhSfkXe4nZ-sbx4_100%2Cuse_ac%3Atrue%2C_fmt%3Aprog&ie=UTF-8&oe=UTF-8&hl=wt-WT&lr=lang_wt&cr=countryWT&tbs=qdr%3Ay 200
+2025-09-12 07:47:30,822 - primp - INFO - response: https://search.brave.com/search?q=Impact+of+artificial+intelligence+on+healthcare&source=web&tf=py 200
